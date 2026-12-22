@@ -66,3 +66,27 @@ footer{font-size:11px;gap:10px}footer a{white-space:nowrap}
 dialog{padding:26px 16px}#lines{font-size:16px}
 }
 @media(max-width:360px){.logo{font-size:16px}nav{font-size:12px}}
+.cover img{height:auto}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+button:focus-visible{outline-color:var(--ink)}
+nav a,footer a,form button{display:inline-flex;align-items:center;min-height:44px}
+#chapters button:focus-visible,summary:focus-visible{color:#962e0c}
+#titles summary::before{content:'＋';font:18px sans-serif;margin-right:.6em}
+#titles details[open] summary::before{content:'−'}
+#titles summary{display:flex;align-items:center}
+#titles summary span{margin-left:auto;white-space:nowrap}
+#list:focus{outline:none}
+.turn{display:flex;justify-content:space-between;border-top:1px solid;padding-top:18px}
+#prev,#copy{padding:10px 8px;color:var(--ink);background:none;text-decoration:underline;text-underline-offset:5px}
+#next{margin-left:auto}
+body:has(dialog[open]){overflow:hidden}
+dialog{max-height:92dvh;overscroll-behavior:contain}
+dialog h2:focus{outline:none}
+@media(max-width:800px){
+footer{font-size:14px}footer span{display:none}
+#titles summary,#chapters button{font-size:18px}
+#lines{line-height:2;margin:16px 0}
+#next,#claim{padding:12px 15px}
+.intro h1{font-size:min(18vw,100px)}
+}
+@media(min-width:801px){.intro p{font-size:clamp(16px,1.45vw,26px)}}

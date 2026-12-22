@@ -8,12 +8,27 @@ article small{font-size:1.7vw}article a{font-size:2vw}
 #b3{background:var(--ink);color:var(--paper);padding-right:6%}
 #b3 p{font:3vw/1.7 var(--serif);border-top:1px solid;padding-top:2vw}
 #b3 a{color:#ffb18d}
-aside{margin:3vw 5%} aside img{display:block;width:100%;margin:2em 0}aside a{margin-right:12px}
 @media(max-width:700px){article h1{font-size:8vw}article small{font-size:2.1vw}article a{font-size:3vw}article img{width:49%}#b1 img{width:55%;object-fit:contain}article a{white-space:nowrap}#b3 p{font-size:3.6vw}}
+
+main{width:min(90%,1140px);margin:auto;padding:24px 0 72px}
+main>a,figcaption a{display:inline-block;padding:10px 0}
+main h1{font-size:clamp(38px,6vw,78px);margin:30px 0}
+figure{margin:3em 0 0;border-top:1px solid;display:grid;grid-template-columns:30% 70%;padding-top:24px}
+figcaption h2{font-size:clamp(23px,2.3vw,34px);margin-bottom:12px}
+figcaption a{margin-right:16px;font-size:15px}
+figure img{width:100%;display:block}
+figure>a{align-self:center}
+@media(max-width:760px){figure{display:block;margin-top:24px;padding-top:12px}figcaption h2{margin:0}figcaption{margin-bottom:14px}}
 </style>
 <body><script>
 const names=['新作上市','會員限定','父親節書展'],urls=['new','member','books']
 const n=Number(location.search.slice(1))
-if(n)document.body.innerHTML='<article id="b'+n+'"><div><small>潮汐漫畫　／　'+names[n-1]+'</small><h1>'+['夏日回聲','滿 300 折 50','選書八折'][n-1]+'</h1><a href="index.html#'+urls[n-1]+'">'+['試讀第一話','領取折價券','看書單'][n-1]+'　→</a></div>'+ (n===3?'<p>「小滿，爸想聽妳<br>　那首沒寫完的歌。」</p>':'<img alt="" src="'+(n===1?'hero.png':'radio.svg')+'">')+'</article>'
-else document.body.innerHTML='<aside><a href="index.html">← 潮汐漫畫</a><h2>宣傳橫幅</h2>作品集示範，點選橫幅開啟活動。'+names.map((s,i)=>'<a href="index.html#'+urls[i]+'"><img alt="'+s+'" src="banner'+(i+1)+(innerWidth<700?'-small':'')+'.png"></a>'+s+'　<a download href="banner'+(i+1)+'.png">1200 × 400</a><a download href="banner'+(i+1)+'-small.png">640 × 320</a>').join('<hr>')+'</aside>'
+if([1,2,3].includes(n))document.body.innerHTML='<article id="b'+n+'"><div><small>潮汐漫畫　／　'+names[n-1]+'</small><h1>'+['夏日回聲','滿 300 折 50','選書八折'][n-1]+'</h1><a href="index.html#'+urls[n-1]+'">'+['試讀第一話','領取折價券','看書單'][n-1]+'　→</a></div>'+ (n===3?'<p>「小滿，爸想聽妳<br>　那首沒寫完的歌。」</p>':'<img alt="" src="'+(n===1?'hero.png':'radio.svg')+'">')+'</article>'
+else document.body.innerHTML=`<main><a href="../index.html#work">← 回作品集</a>
+<h1>宣傳橫幅</h1><p>點選橫幅可進入活動頁。下方尺寸連結可下載原圖。</p>
+${names.map((name,i)=>`<figure><figcaption><h2>0${i+1}　${name}</h2>
+<a download href="banner${i+1}.png" aria-label="下載${name} 1200 × 400">1200 × 400 ↓</a>
+<a download href="banner${i+1}-small.png" aria-label="下載${name} 640 × 320">640 × 320 ↓</a></figcaption>
+<a href="index.html#${urls[i]}"><picture><source media="(max-width:760px)" srcset="banner${i+1}-small.png">
+<img alt="前往${name}活動頁" src="banner${i+1}.png"></picture></a></figure>`).join('')}</main>`
 </script></body></html>

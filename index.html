@@ -2,65 +2,77 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>夏日回聲｜漫畫活動頁設計與前端實作</title>
 <meta name="description" content="從新作試讀、會員領券到父親節書展，三個可操作的漫畫活動頁，附電腦與手機版宣傳橫幅。">
 <style>
-:root{--ink:#142b3a;--paper:#fff9eb;--orange:#aa3814;--serif:"Noto Serif CJK TC","Songti TC",serif}
+:root{--ink:#142b3a;--paper:#fff9eb;--rust:#a23616;--rule:#9a9a8e;--serif:"Noto Serif CJK TC","Songti TC",serif}
 *{box-sizing:border-box}
-body{margin:auto;max-width:1680px;padding:0 5%;background:var(--paper);color:var(--ink);font:17px/1.85 "Noto Sans CJK TC","PingFang TC",sans-serif}
+body{margin:0 auto;max-width:1720px;padding:0 5%;background:var(--paper);color:var(--ink);font:17px/1.85 "Noto Sans CJK TC","PingFang TC",sans-serif;letter-spacing:.015em}
 h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{font-family:var(--serif);line-height:1.35}
-a{color:inherit;text-underline-offset:.35em;text-decoration-thickness:1px}
-a:hover,a:focus-visible{color:var(--orange)}
-:focus-visible{outline:2px solid currentColor;outline-offset:5px}
-header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:2em}
-header,footer{padding:1.25em 0;font-size:15px}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;letter-spacing:.035em}
+a{color:inherit;text-underline-offset:.32em;text-decoration-thickness:1px}
+a:hover,a:focus-visible{color:var(--rust)}
+a:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+header,footer,nav,.actions,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4em 1.6em}
+header,footer{padding:12px 0;font-size:15px}
 header{border-bottom:1px solid}
-header b,small{letter-spacing:.09em}
-article,section{display:grid;grid-template-columns:36% 1fr;align-items:start}
-article{align-items:center;margin:4vw 0 5vw}
-article div{padding-right:9%}
-small{color:var(--orange);font-size:14px}
-h1{font-size:clamp(52px,6.45vw,108px);line-height:1.2;margin:.24em 0 .33em}
-article p{max-width:19em;margin-bottom:1.65em}
-article a{font-weight:bold}
+header b{letter-spacing:.08em}
+nav a,.actions a,footer a,figcaption a,h3 a{display:inline-flex;align-items:center;min-height:44px}
+article,section{display:grid;grid-template-columns:37% minmax(0,1fr);align-items:start}
+article{align-items:center;margin:clamp(32px,3.5vw,60px) 0}
+.intro{padding-right:9%}
+small{font-size:14px;color:var(--rust);letter-spacing:.08em}
+h1{font-size:min(6.85vw,113px);margin:.14em 0 .28em}
+.intro p{max-width:19em;text-wrap:pretty}
+.actions{justify-content:flex-start;margin-top:1.75em;font-size:15px}
+.actions .primary{background:var(--ink);color:var(--paper);font-size:16px;letter-spacing:.05em;padding:.65em 1.3em;text-decoration:none}
+.primary:hover,.primary:focus-visible{background:var(--rust)}
 img{display:block;width:100%;height:auto}
-section{padding:3.4em 0 4em;border-top:1px solid}
-h2{font-size:clamp(29px,3vw,48px)}
-ol{padding:0;margin:0;list-style:none}
-li{display:grid;grid-template-columns:34% 1fr;gap:1em;padding:1.75em 0;border-bottom:1px solid #142b3a55}
-li:first-child{padding-top:0}
-li a{display:flex;align-items:baseline;gap:.7em;text-decoration:none}
-li span{color:var(--orange);font-size:14px}
-h3{font-size:clamp(20px,1.75vw,28px);text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
-figure{margin-top:2.6em}
-figcaption{font-size:15px;margin-top:.9em}
-section p{max-width:35em}
-section p+p{margin-top:1em}
-footer{border-top:1px solid;flex-wrap:wrap}
-@media(max-width:940px){
-li{grid-template-columns:1fr}
-article{grid-template-columns:42% 1fr}
-h1{font-size:7.7vw}
+section{padding:clamp(34px,4vw,70px) 0;border-top:1px solid}
+h2{font-size:clamp(30px,3.1vw,52px)}
+.lead p{max-width:16em;padding-right:2em;margin-top:1.25em;font-size:15px}
+.entry{display:grid;grid-template-columns:31% minmax(0,1fr);padding:1.9em 0;border-bottom:1px solid var(--rule)}
+.entry:first-child{padding-top:0}
+h3{font-size:clamp(21px,1.8vw,31px);margin-top:-.22em}
+.entry p+p{margin-top:.55em;color:#42515a;font-size:15px}
+.entry b{color:var(--rust);margin-right:.8em}
+figure{margin-top:2.75em}
+figure>a{display:block}
+figcaption{font-size:15px;margin-top:.75em}
+.sizes{font-size:14px;white-space:nowrap}
+#service p{max-width:36em}
+#service p+p{margin-top:1.1em}
+footer{border-top:1px solid;padding-bottom:2em}
+@media(max-width:1050px){
+.entry{grid-template-columns:1fr;gap:.55em}
+.intro{padding-right:6%}
+.actions{gap:.5em 1em;margin-top:1em}
 }
-@media(max-width:720px){
+@media(max-width:800px){
 body{font-size:16px}
-header,nav,footer{font-size:13px;gap:1em}
+header,nav,footer{font-size:14px;gap:.25em 1em}
+header{padding:5px 0}
 header b{letter-spacing:0}
 article,section{display:block}
-article{margin:2em 0 2.8em}
-article div{padding:0}
-article p{max-width:27em;margin-bottom:.85em}
-article img{margin:1.65em 0 0 -5.555%;width:111.11%}
-h1{font-size:14vw}
-h2{margin-bottom:1em}
-section{padding:2em 0 2.5em}
-li{gap:.8em;padding:1.4em 0}
+article{margin:1.6em 0 2.2em}
+.intro{padding:0}
+.intro p{max-width:30em}
+article img{margin:1.6em 0 0 -5.5555%;width:111.111%}
+h1{font-size:min(14.5vw,78px)}
+.lead p{max-width:28em;margin-top:.65em;padding:0}
+.lead,h2{margin-bottom:1.35rem}
+.lead h2{margin:0}
+.entry{padding:1.35em 0}
 figure{margin-top:1.8em}
-figcaption{font-size:14px}
+figcaption{gap:0 1em}
 }
-.sizes{display:inline-block;white-space:nowrap}</style>
+@media(max-width:370px){
+nav,header{font-size:13px}
+.actions .primary{padding:.6em .8em;font-size:15px}
+.actions{font-size:14px}
+}
+</style>
 </head>
 <body>
 <header>
@@ -69,37 +81,42 @@ figcaption{font-size:14px}
 </header>
 <main>
 <article>
-<div>
+<div class="intro">
 <small>漫畫活動頁設計與前端實作</small>
 <h1>夏日回聲</h1>
 <p>小滿在海邊寫歌，耳機裡忽然傳來爸爸的聲音。從她停筆的這一刻，帶讀者翻開第一話。</p>
-<a href="summer/夏日回聲.pdf">看設計提案（PDF） ↗</a>
+<div class="actions"><a class="primary" href="#work">看三個活動頁</a><a href="summer/夏日回聲.pdf">設計提案 PDF</a></div>
 </div>
 <img src="summer/hero.png" width="1536" height="1024" alt="小滿按住橘色耳罩，鉛筆停在五線譜上方，身後是海與防波堤。">
 </article>
-<section id="work">
-<h2>三個活動頁</h2>
+<section id="work" tabindex="-1" aria-labelledby="work-title">
+<div class="lead"><h2 id="work-title">實作示範</h2>
+<p>這是以虛構品牌「潮汐漫畫」為題的自主練習。點選活動名稱，就能試讀、領取示範券或逛書展。</p></div>
 <div>
-<ol>
-<li><a href="summer/index.html#new"><span>01</span><h3>新作上市 ↗</h3></a><p>書名和試讀入口放在主圖旁。手機版把試讀移到圖下，讀完一話就能接著看下一話。</p></li>
-<li><a href="summer/index.html#member"><span>02</span><h3>會員優惠 ↗</h3></a><p>借用故事裡的電台點歌單，列出折扣和期限。領券後原位顯示券號，讀者可以接著逛書展。</p></li>
-<li><a href="summer/index.html#books"><span>03</span><h3>父親節書展 ↗</h3></a><p>用爸爸的一句話開場。書單先列書名與折後價，點開才顯示簡介，方便在手機上挑書。</p></li>
-</ol>
+<div class="entry"><h3><a href="summer/index.html#new">新作上市</a></h3>
+<div><p>手機上先看小滿停筆的畫面，圖下就能試讀第一話。讀到結尾可直接翻到下一話，也能從目錄挑篇章。</p>
+<p><b>連載更新</b>加入新篇章，同步更新目錄和總話數，從前一話試讀到新一話。</p></div></div>
+<div class="entry"><h3><a href="summer/index.html#member">會員優惠</a></h3>
+<div><p>電台點歌單上寫著「滿 300 折 50 元」。領券後，原來的按鈕下方就能看到券號和到期日，接著可以逛書展。</p>
+<p><b>優惠換檔</b>核對橫幅和頁面的折扣門檻、活動日期，再檢查領券後顯示的期限。</p></div></div>
+<div class="entry"><h3><a href="summer/index.html#books">父親節書展</a></h3>
+<div><p>書展從爸爸的那句「爸想聽妳那首沒寫完的歌」開始。讀者先看書名和折後價，點開簡介就能試讀《夏日回聲》。</p>
+<p><b>書單調整</b>依選書順序更換書名、簡介與折後價，逐本展開核對內容和試讀連結。</p></div></div>
 <figure>
-<a href="summer/banners.html"><picture><source media="(max-width:720px)" srcset="summer/banner2-small.png"><img src="summer/banner2.png" alt="查看全套宣傳橫幅，圖為會員滿 300 折 50 元活動"></picture></a>
-<figcaption><a href="summer/banners.html">看三組宣傳橫幅 ↗</a> <span class="sizes">1200 × 400、640 × 320 px</span></figcaption>
+<a href="summer/banners.html"><picture><source media="(max-width:720px)" srcset="summer/banner2-small.png"><img src="summer/banner2.png" loading="lazy" alt="查看全套宣傳橫幅，圖為會員滿 300 折 50 元活動"></picture></a>
+<figcaption><a href="summer/banners.html">看三組宣傳橫幅</a><span class="sizes">1200 × 400、640 × 320 px</span></figcaption>
 </figure>
 </div>
 </section>
-<section id="service">
-<h2>合作與維護</h2>
+<section id="service" tabindex="-1" aria-labelledby="service-title">
+<h2 id="service-title">合作與維護</h2>
 <div>
-<p><strong>單次活動</strong>　可依現有設計稿製作電腦和手機版，也能從文案、圖片開始安排版面。交付前提供預覽，逐項確認按鈕、連結和手機上的閱讀順序。</p>
-<p><strong>定期換檔</strong>　每期依活動表更新主圖、橫幅、書單、價格及優惠期限。上線前核對導購連結，活動結束後撤下過期優惠。</p>
-<p>如果已有網站，提供網址、預計更換的內容和上線日期，就能先確認這一期的工作範圍與報價。</p>
+<p><strong>先做一檔活動</strong>　有設計稿可以直接切版。手上只有文案和圖片，也可以先排手機版，確認讀者第一眼看到什麼、從哪裡點進去，再做電腦版。</p>
+<p><strong>按檔期更新</strong>　依活動表更換頁面和橫幅，上線前提供預覽，逐項確認手機排版、價格與連結。活動結束後撤下優惠，換回常態內容。</p>
+<p>洽談時請提供網站網址、這次要改的內容和預計上線日期，方便估算工期與費用。</p>
 </div>
 </section>
 </main>
-<footer><p>自主練習作品。品牌、書目及優惠均為虛構，領券僅在本機示範。</p><a href="summer/夏日回聲.pdf">設計提案 PDF ↗</a></footer>
+<footer><p>自主練習作品。品牌、書目及優惠均為虛構，領券僅在本機示範。</p><a href="summer/夏日回聲.pdf">設計提案 PDF</a></footer>
 </body>
 </html>
