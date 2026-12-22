@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夏日回聲｜漫畫活動頁設計與前端實作</title>
+<meta name="description" content="從新作試讀、會員領券到父親節書展，三個可操作的漫畫活動頁，附電腦與手機版宣傳橫幅。">
+<style>
+:root{--ink:#142b3a;--paper:#fff9eb;--orange:#aa3814;--serif:"Noto Serif CJK TC","Songti TC",serif}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1680px;padding:0 5%;background:var(--paper);color:var(--ink);font:17px/1.85 "Noto Sans CJK TC","PingFang TC",sans-serif}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.35}
+a{color:inherit;text-underline-offset:.35em;text-decoration-thickness:1px}
+a:hover,a:focus-visible{color:var(--orange)}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:2em}
+header,footer{padding:1.25em 0;font-size:15px}
+header{border-bottom:1px solid}
+header b,small{letter-spacing:.09em}
+article,section{display:grid;grid-template-columns:36% 1fr;align-items:start}
+article{align-items:center;margin:4vw 0 5vw}
+article div{padding-right:9%}
+small{color:var(--orange);font-size:14px}
+h1{font-size:clamp(52px,6.45vw,108px);line-height:1.2;margin:.24em 0 .33em}
+article p{max-width:19em;margin-bottom:1.65em}
+article a{font-weight:bold}
+img{display:block;width:100%;height:auto}
+section{padding:3.4em 0 4em;border-top:1px solid}
+h2{font-size:clamp(29px,3vw,48px)}
+ol{padding:0;margin:0;list-style:none}
+li{display:grid;grid-template-columns:34% 1fr;gap:1em;padding:1.75em 0;border-bottom:1px solid #142b3a55}
+li:first-child{padding-top:0}
+li a{display:flex;align-items:baseline;gap:.7em;text-decoration:none}
+li span{color:var(--orange);font-size:14px}
+h3{font-size:clamp(20px,1.75vw,28px);text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
+figure{margin-top:2.6em}
+figcaption{font-size:15px;margin-top:.9em}
+section p{max-width:35em}
+section p+p{margin-top:1em}
+footer{border-top:1px solid;flex-wrap:wrap}
+@media(max-width:940px){
+li{grid-template-columns:1fr}
+article{grid-template-columns:42% 1fr}
+h1{font-size:7.7vw}
+}
+@media(max-width:720px){
+body{font-size:16px}
+header,nav,footer{font-size:13px;gap:1em}
+header b{letter-spacing:0}
+article,section{display:block}
+article{margin:2em 0 2.8em}
+article div{padding:0}
+article p{max-width:27em;margin-bottom:.85em}
+article img{margin:1.65em 0 0 -5.555%;width:111.11%}
+h1{font-size:14vw}
+h2{margin-bottom:1em}
+section{padding:2em 0 2.5em}
+li{gap:.8em;padding:1.4em 0}
+figure{margin-top:1.8em}
+figcaption{font-size:14px}
+}
+.sizes{display:inline-block;white-space:nowrap}</style>
+</head>
+<body>
+<header>
+<b>網頁設計作品集</b>
+<nav aria-label="案例導覽"><a href="#work">實作示範</a><a href="#service">合作方式</a></nav>
+</header>
+<main>
+<article>
+<div>
+<small>漫畫活動頁設計與前端實作</small>
+<h1>夏日回聲</h1>
+<p>小滿在海邊寫歌，耳機裡忽然傳來爸爸的聲音。從她停筆的這一刻，帶讀者翻開第一話。</p>
+<a href="summer/夏日回聲.pdf">看設計提案（PDF） ↗</a>
+</div>
+<img src="summer/hero.png" width="1536" height="1024" alt="小滿按住橘色耳罩，鉛筆停在五線譜上方，身後是海與防波堤。">
+</article>
+<section id="work">
+<h2>三個活動頁</h2>
+<div>
+<ol>
+<li><a href="summer/index.html#new"><span>01</span><h3>新作上市 ↗</h3></a><p>書名和試讀入口放在主圖旁。手機版把試讀移到圖下，讀完一話就能接著看下一話。</p></li>
+<li><a href="summer/index.html#member"><span>02</span><h3>會員優惠 ↗</h3></a><p>借用故事裡的電台點歌單，列出折扣和期限。領券後原位顯示券號，讀者可以接著逛書展。</p></li>
+<li><a href="summer/index.html#books"><span>03</span><h3>父親節書展 ↗</h3></a><p>用爸爸的一句話開場。書單先列書名與折後價，點開才顯示簡介，方便在手機上挑書。</p></li>
+</ol>
+<figure>
+<a href="summer/banners.html"><picture><source media="(max-width:720px)" srcset="summer/banner2-small.png"><img src="summer/banner2.png" alt="查看全套宣傳橫幅，圖為會員滿 300 折 50 元活動"></picture></a>
+<figcaption><a href="summer/banners.html">看三組宣傳橫幅 ↗</a> <span class="sizes">1200 × 400、640 × 320 px</span></figcaption>
+</figure>
+</div>
+</section>
+<section id="service">
+<h2>合作與維護</h2>
+<div>
+<p><strong>單次活動</strong>　可依現有設計稿製作電腦和手機版，也能從文案、圖片開始安排版面。交付前提供預覽，逐項確認按鈕、連結和手機上的閱讀順序。</p>
+<p><strong>定期換檔</strong>　每期依活動表更新主圖、橫幅、書單、價格及優惠期限。上線前核對導購連結，活動結束後撤下過期優惠。</p>
+<p>如果已有網站，提供網址、預計更換的內容和上線日期，就能先確認這一期的工作範圍與報價。</p>
+</div>
+</section>
+</main>
+<footer><p>自主練習作品。品牌、書目及優惠均為虛構，領券僅在本機示範。</p><a href="summer/夏日回聲.pdf">設計提案 PDF ↗</a></footer>
+</body>
+</html>

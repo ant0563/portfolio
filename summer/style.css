@@ -1,0 +1,68 @@
+:root{--ink:#142b3a;--paper:#fff9eb;--fire:#e95324;--serif:"Noto Serif CJK TC","Songti TC",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.8 "Noto Sans CJK TC",sans-serif}
+header,footer,nav,.special{display:flex;align-items:center;justify-content:space-between}
+header,footer{margin:0 5%;height:88px;border-bottom:1px solid}
+nav{gap:3vw;font-size:15px}
+a{color:inherit;text-underline-offset:6px}
+header a{text-decoration:none}
+nav a[aria-current=page],a:hover{text-decoration:underline 2px var(--fire)}
+.logo,h1,h2,summary{font-family:var(--serif);font-weight:700}
+.logo{font-size:26px;letter-spacing:.09em}
+.cover,.coupon{display:grid;align-items:center;grid-template-columns:35% 65%;margin:3vw 0 5vw 5%}
+.cover img,.coupon img{width:100%;display:block}
+small{font-size:14px;letter-spacing:.14em}
+h1{font-size:8.1vw;line-height:1.06;margin:2vw 0;letter-spacing:.04em}
+.intro p{font:1.45vw var(--serif);margin:2vw 0 3vw}
+button{font:inherit;cursor:pointer;border:0;background:var(--ink);color:var(--paper);padding:13px 25px}
+button:hover,button:focus-visible{color:var(--ink);background:#ffb18d}
+button:disabled{background:none;border:1px solid;color:inherit;cursor:default}
+.listing{display:grid;grid-template-columns:37% 63%;margin:0 5%;padding:36px 0 80px;border-top:1px solid}
+h2{font-size:clamp(26px,3vw,54px);margin:0}
+#chapters button,summary{font-size:21px;display:block;border-bottom:1px solid;padding:14px 0;text-align:left;width:100%;background:none;color:inherit;cursor:pointer}
+#chapters button:after{content:'↗';float:right}
+#chapters button:hover,summary:hover{color:#a73710}
+details[open]{padding-bottom:20px}
+details[open] summary{margin-bottom:16px}
+summary span{float:right;font:16px/2.4 sans-serif}
+footer{border-top:1px solid;border-bottom:0;font-size:13px}
+.coupon{grid-template-columns:44% 56%;margin:5%}
+.coupon h1{font-size:6vw;line-height:1.25}
+em{font-style:normal;color:#af3614}
+dl{display:grid;grid-template-columns:30% auto;margin:2em 0;width:90%}
+dt,dd{margin:0;padding:8px 0;border-top:1px solid}
+.festival{margin:3vw 5% 0;padding:4vw 5vw;background:var(--ink);color:var(--paper)}
+.festival h1{font-size:5.6vw;line-height:1.5;margin:3vw 0 5vw -3vw}
+.special{margin-left:36%;padding-top:1em;border-top:1px solid;font-size:20px}
+.special a{color:#ffb18d}
+#list{grid-template-columns:46% 54%;min-height:70vh}
+dialog{padding:4vw;border:0;background:var(--paper);color:inherit;width:min(96%,650px)}
+dialog::backdrop{background:#142b3add}
+form{float:right}form button{background:none;color:inherit;padding:0}
+dialog h2{margin-top:30px}
+#lines{font:19px/2.3 var(--serif);margin:30px 0}
+@media(max-width:800px){
+header{height:72px}nav{font-size:13px;gap:3vw}.logo{font-size:18px;letter-spacing:0}
+small{font-size:12px}
+.cover,.coupon,.listing,#list{display:block}
+.cover{margin:30px 0 42px}
+.intro{display:contents}
+.intro>*{margin-left:5%}
+.cover{display:flex;flex-direction:column;align-items:start}
+.intro h1{font-size:18vw;margin:12px 5% 22px}
+.intro br{display:none}
+.cover img{order:1}
+.intro p{order:2;font-size:5.2vw;margin:24px 5%}
+.intro button{order:3}
+.listing{padding:22px 0 42px}
+.listing h2{margin-bottom:20px}
+.coupon{margin:32px 5%}
+.coupon h1{font-size:12vw;margin:14px 0}
+dl{width:100%;margin:20px 0}
+.festival{margin:0;padding:12vw 5%}
+.festival h1{font-size:8.5vw;margin:11vw 0 17vw -4vw}
+.special{font-size:15px;margin-left:0}
+footer{font-size:11px;gap:10px}footer a{white-space:nowrap}
+dialog{padding:26px 16px}#lines{font-size:16px}
+}
+@media(max-width:360px){.logo{font-size:16px}nav{font-size:12px}}
