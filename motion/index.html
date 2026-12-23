@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>折日 FOLD｜折疊桌燈動態廣告</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f0;color:#152028;font:16px/1.7 system-ui,sans-serif}
+main{max-width:1390px;width:91%;margin:0 auto}
+header,nav,footer{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+header{padding:24px 0 15px;border-bottom:1px solid}
+a,button{font:inherit;color:inherit;text-underline-offset:5px}
+button{border:0;background:transparent;cursor:pointer;padding:12px 0;border-bottom:3px solid transparent}
+button[aria-pressed=true]{border-color:#152028;font-weight:bold}
+button:hover{border-color:#b97600}
+h1{font-size:clamp(28px,4.4vw,70px);letter-spacing:-.04em;line-height:1.16;margin:0;font-weight:650}
+section{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 20px;flex-wrap:wrap}
+video{display:block;max-height:72svh;width:100%;background:#152028;object-fit:contain}
+video.portrait{width:auto;max-width:100%;margin:auto}
+footer{margin:16px 0 45px;flex-wrap:wrap}
+p{margin:0}
+@media(max-width:720px){video:not(.portrait){aspect-ratio:16/11.5;object-position:top}header{font-size:14px}section{margin:24px 0 12px}nav{width:100%;font-size:15px;gap:5px}footer{font-size:14px}video.portrait{max-height:60svh}}
+</style>
+<main>
+<header><a href="../index.html#motion">← 回作品集</a><span>動態廣告　／　虛構產品練習</span></header>
+<section><h1>折日 FOLD　折疊桌燈</h1>
+<nav aria-label="切換影片"><button aria-pressed="true">橫版 16:9</button><button aria-pressed="false">直版 9:16</button><button aria-pressed="false">動態海報 4:5</button></nav></section>
+<video src="ad.mp4" controls playsinline muted preload="metadata" poster="cover.jpg" aria-label="折疊桌燈橫版廣告"></video>
+<footer><p aria-live="polite">15 秒　／　雙轉軸展開，依序展示三段亮度，再收回底座。</p>
+<a download href="ad.mp4">下載橫版 MP4 ↓</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),a=document.querySelector('footer a'),buttons=document.querySelectorAll('button')
+buttons.forEach((button,i)=>button.onclick=()=>{
+ const file=['ad','reel','poster'][i]+'.mp4',name=['橫版','直版','海報'][i]
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
+ v.removeAttribute('poster')
+ v.classList.toggle('portrait',i>0)
+ v.loop=i===2
+ v.src=file
+ v.setAttribute('aria-label','折疊桌燈'+name)
+ a.href=file
+ a.textContent='下載'+name+' MP4 ↓'
+ document.querySelector('p').textContent=i===2?'8 秒循環　／　折疊桌燈從展開到收合，連續播放。':'15 秒　／　雙轉軸展開，依序展示三段亮度，再收回底座。'
+ v.play().catch(()=>{})
+})
+</script></html>
