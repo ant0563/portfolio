@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>暮席｜晚間套餐與訂位</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f1e5;color:#542719;font:17px/1.8 Georgia,'Noto Serif CJK TC',serif}a{color:inherit;text-underline-offset:6px}header,footer,nav,section,form{display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}header,footer{padding:1.25em 5vw;font-size:14px}main{position:relative;background:#36190f;color:#fff7ea}main img{width:100%;height:78vh;object-fit:cover;display:block}h1{position:absolute;left:5%;bottom:6%;margin:0;font-weight:400;font-size:clamp(72px,10vw,200px);line-height:1.3;letter-spacing:.18em}h1 i{display:block;letter-spacing:-.05em;font-size:.42em}section{padding:6vw 8vw}h2{font-size:clamp(34px,4vw,80px);font-weight:400;line-height:1.35;margin:.45em 0}#menu img{width:49%;aspect-ratio:4/5;object-fit:cover}article{width:42%}dl{border-top:1px solid;padding-top:1em}dd{margin:0 0 .8em;color:#795343;font-size:15px}dt{letter-spacing:.12em;font-size:20px}#book{background:#502015;color:#fff5df}form{width:53%;align-items:end}label{flex:1}input,select,button{border:0;border-radius:0;color:inherit;background:none;border-bottom:1px solid currentColor;padding:10px 0;font:inherit;display:block;min-width:100%;cursor:pointer;color-scheme:dark}option{color:white;background:#502015}button{background:#fff5df;color:#502015}output{display:block;width:100%}footer{font-size:13px}small{font-size:14px}button:hover{background:#ead5b4} @media(max-width:800px){main img{height:62svh;object-position:35%}section{padding:12vw 6vw}article,form,#menu img{width:100%}#menu img{aspect-ratio:3/2}header{font-size:13px}label:first-child{flex-basis:100%}input{width:100%}}
+@page{size:A5;margin:0}@media print{header,main,footer,#book,#menu img,article a{display:none}#menu{padding:16mm}article{width:100%}body{font-size:11pt}dd,small{font-size:10pt}dt{font-size:14pt}h2{font-size:26pt}}
+</style>
+<header><a href="../index.html#table">回作品選集</a><nav><a href="#menu">晚間菜單</a><a href="#book">預約晚餐</a></nav></header>
+<main><img src="5.jpg" alt="斜陽照進餐廳，木椅沿桌擺放"><h1>暮席<i>À la brune</i></h1></main>
+<section id="menu"><article><small>暮席　／　DINNER</small><h2>入夜後的四道菜</h2>
+<dl><dt>炙燒花枝</dt><dd>青檸、茴香與薄切大根</dd><dt>栗子濃湯</dt><dd>烤榛果、褐化奶油</dd><dt>香煎海鱸</dt><dd>蛤蜊清汁、蒜苗與馬鈴薯泥</dd><dt>焙茶布丁</dt><dd>黑糖、海鹽鮮奶油</dd></dl>
+<p>每位 NT$1,680，另加一成服務費。<br><small>含海鮮、堅果、蛋與乳製品。週一公休。</small></p><a download href="menu.pdf">下載菜單 PDF</a></article><img src="6.jpg" alt="晚餐上桌的近景"></section>
+<section id="book"><article><small>RESERVATIONS</small><h2>留一張桌</h2>開放未來 30 天，每桌至多四位。<br><small>訂位示範，未連接餐廳，無須提供個資。</small></article>
+<form><label>日期<input type="date" required></label><label>人數<select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><label>時段<select id="slot" required></select></label><output aria-live="polite"></output><button>確認訂位資料</button></form></section>
+<footer>虛構餐廳設計提案<nav>Unsplash 影像<a href="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4">餐廳</a><a href="https://images.unsplash.com/photo-1414235077428-338989a2e8c0">餐桌</a></nav></footer>
+<script>
+const q=s=>document.querySelector(s),date=q('input'),people=q('#count'),slot=q('#slot'),out=q('output'),submit=q('button'),form=q('form')
+const day=n=>{let d=new Date(Date.now()+8*3600000);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+date.min=day(1);date.max=day(30);date.value=day(new Date(day(1)).getUTCDay()===1?2:1)
+function update(){const closed=new Date(date.value).getUTCDay()===1,invalid=!date.validity.valid
+slot.replaceChildren();if(!closed&&!invalid){for(let time of (people.value==='4'?['18:00']:['18:00','20:15']))slot.add(new Option(time,time))}
+submit.disabled=slot.disabled=closed||invalid;slot.hidden=submit.disabled;amount()}
+function amount(){submit.textContent='確認訂位資料';out.textContent=submit.disabled?(!date.validity.valid?'請選擇未來 30 天內的日期。':'週一公休，請改選其他日期。'):'含服務費共 NT$'+(1848*people.value).toLocaleString('en-US')}
+date.oninput=people.onchange=update;slot.onchange=amount;update()
+form.onsubmit=e=>{e.preventDefault();if(submit.textContent==='重新選位'){form.reset();date.value=date.min;update();return}out.textContent=date.value+'　'+slot.value+'　'+people.value+' 位，'+out.textContent+'。示範完成，未送出訂位。';submit.textContent='重新選位'}
+</script></html>

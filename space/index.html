@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>間距建築研究室 — 閱讀住宅</title>
+<style>
+*{box-sizing:border-box}body{margin:0 3vw;color:#171715;font:16px/1.6 Arial,sans-serif}header,footer,aside,nav,summary{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}header,footer{padding:1.2em 0;font-size:14px}b{font-size:19px}a,button{color:inherit;text-underline-offset:5px}main{display:grid;grid-template-columns:24% 73%;gap:3%;border-top:1px solid;padding-top:2vw}h1{font-size:clamp(54px,5.8vw,120px);letter-spacing:-.055em;line-height:1.06;margin:0 0 2vw}small{font-size:14px}nav{margin:4vw 0 2vw;gap:0}button{background:none;font:inherit;cursor:pointer;border:0;padding:10px 0;text-align:left}nav button{width:100%;border-top:1px solid #aaa;display:flex;justify-content:space-between}button:hover,a:hover,[aria-pressed=true]{color:#163dd5;text-decoration:underline}article{margin:0}img{display:block;width:100%;height:64vh;object-fit:cover}h2{font-size:clamp(25px,2.6vw,55px);margin:.35em 0;letter-spacing:-.04em}p{line-height:1.9;max-width:32em;margin:.25em 0 2em}footer{border-top:1px solid}dialog{padding:0;background:#111;color:white;border:0;width:100%;max-width:none;max-height:none;height:100%}dialog img{height:88dvh;object-fit:contain}dialog aside{padding:0 4vw}#large{width:100%;padding:0;display:block}aside button{font-size:20px} @media(max-width:800px){body{margin:0 5vw}main{display:block;padding-top:5vw}h1{font-size:12vw;margin:0 0 .3em}h1 br{display:none}nav{margin:3vw 0}nav button{width:auto;border:0;font-size:14px}nav span{display:none}img{height:auto}small{font-size:12px}b{font-size:16px}header{font-size:13px}aside{gap:8px}aside button{font-size:16px}}
+</style>
+<header><b>間距建築研究室</b><a href="../index.html#space">回作品選集</a></header>
+<main><div><h1>Field <br>Notes</h1><small>住宅觀察　／　第一輯</small><nav aria-label="選擇篇章"><button>01　街角<span>外觀</span></button><button>02　梯下<span>餐廳</span></button><button>03　窗邊<span>起居</span></button><button>04　留座<span>書房</span></button></nav>
+<small>點照片看大圖　／　← → 翻頁</small></div>
+<article aria-live="polite"><button id="large" aria-label="看完整照片"><img src="11.jpg" alt="白牆與木色立面的住宅"></button>
+<aside><h2></h2><div><button class="prev" aria-label="上一張">←</button>　<output></output>　<button class="next" aria-label="下一張">→</button></div></aside><p></p></article></main>
+<footer>自主網站提案。四處住宅各自獨立，影像僅供空間觀察。<a id="credit" href="11.jpg">Unsplash 原圖</a></footer>
+<dialog aria-label="照片檢視"><img alt=""><aside><button class="prev">← 上一張</button><button id="exit">關閉</button><button class="next">下一張 →</button></aside></dialog>
+<script>
+const entries=[
+[11,'白牆與木色立面的住宅','轉角，退一步','樓上的木色量體往街道伸，底下留出一小段陰影。從草地走近，先看見轉角的玻璃，再看見藏在側邊的入口。','1600047509807-ba8f99d2cdde'],
+[2,'黑色鋼梯旁的長餐桌','餐桌旁的斜線','樓梯沿牆上升，桌面只到腰際。坐下來，視線從踏板間穿過去，還能看見後面的植栽。','1600607687920-4e2a09cf159d'],
+[3,'左側整面落地窗的客廳','窗外多了一間房','從沙發望出去，窗框把戶外分成幾幅窄景。靠窗的走道留空，從這一頭走到另一頭，視野也跟著換。','1600566753086-00f18fb6b3ea'],
+[4,'窗旁兩張椅子和一張小桌','坐在光的旁邊','兩張椅子微微轉向彼此，中間只隔一張小桌。午後靠窗的座位曬得到太陽，另一張退到書架旁的陰影裡。','1600210492486-724fe5c67fb0']]
+const q=s=>document.querySelector(s),all=s=>document.querySelectorAll(s)
+let n=0
+function show(i){n=(i+4)%4;const [file,alt,title,body,id]=entries[n];all('img').forEach(img=>{img.src=file+'.jpg';img.alt=alt});q('h2').textContent=title;q('p').textContent=body;q('output').textContent='0'+(n+1)+' / 04';q('#credit').href='https://images.unsplash.com/photo-'+id;all('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',n===k));history.replaceState(null,'','#'+(n+1))}
+all('nav button').forEach((b,i)=>b.onclick=()=>show(i))
+for(let [s,d] of [['.prev',-1],['.next',1]])all(s).forEach(b=>b.onclick=()=>show(n+d))
+q('#large').onclick=()=>q('dialog').showModal();q('#exit').onclick=()=>q('dialog').close()
+document.onkeydown=e=>{if(e.key=='ArrowLeft')show(n-1);if(e.key=='ArrowRight')show(n+1)}
+show(/^[1-4]$/.test(location.hash.slice(1))?Number(location.hash.slice(1))-1:0)
+</script></html>

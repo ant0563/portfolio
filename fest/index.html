@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>異頻音樂節｜OFF BAND</title>
+<style>
+*{box-sizing:border-box}
+:root{--v:#280766;--y:#edff38;--m:#7df7c7;--p:#fbf8ee}
+body,h1,h2,p{margin:0}
+body{background:var(--v);color:var(--p);font:17px/1.6 Arial,"Noto Sans CJK TC",sans-serif}
+header,footer,main,section{padding-inline:5%}
+header,footer,nav,.controls,.line,.mode{display:flex;align-items:center;flex-wrap:wrap;gap:1em;justify-content:space-between}
+header,footer{padding-block:14px;font-size:15px}
+header{border-bottom:1px solid var(--m)}
+a,button{color:inherit;text-underline-offset:.25em;cursor:pointer}
+button,select{font:inherit;background:none;border:none;color:inherit;padding:0;border-radius:0;min-height:44px}
+button{text-decoration:underline;text-underline-offset:.3em}
+a:hover,button:hover{color:var(--m)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+main{display:grid;grid-template-columns:63% 1fr;gap:5%;align-items:center;padding-block:3.2vw}
+.art{position:relative}
+svg{display:block;width:100%;height:auto}
+h1{font-size:clamp(34px,4.1vw,86px);letter-spacing:-.05em;line-height:1.1}
+.date{font:bold clamp(48px,6.25vw,112px)/.98 Arial;letter-spacing:-.07em;color:var(--y);margin:.32em 0}
+.intro p{letter-spacing:.04em}
+.intro nav{margin-top:2em;justify-content:flex-start;gap:1.5em}
+.intro a{background:var(--y);padding:.6em 1.35em;color:var(--v);text-decoration:none;font-weight:bold}
+.intro a:hover{background:var(--m)}
+section{background:var(--p);color:var(--v);padding-block:4em}
+h2{font-size:clamp(36px,4.5vw,78px);line-height:1.1;letter-spacing:-.04em}
+section a:hover,section button:hover{color:#6950aa}
+.controls{justify-content:flex-start;margin-top:2em;gap:1em 2em}
+.controls label{display:flex;align-items:center;gap:.7em}
+select{border-bottom:1px solid}
+.mode button{padding:.3em .75em;text-decoration:none}
+.mode{gap:0}
+.mode [aria-pressed=true],.line button[aria-pressed=true]{background:var(--v);color:var(--p)}
+.mode [aria-pressed=true]:focus-visible,.line button:focus-visible{outline-color:var(--v)}
+#notice{margin:1em 0;font-size:15px;min-height:1.6em}
+.line{display:grid;grid-template-columns:10% 19% 1fr 16% 12%;gap:1em;padding:1.6em 0;border-top:1px solid}
+.line strong{font-size:clamp(26px,2.4vw,54px);line-height:1.3;letter-spacing:-.03em}
+.line button{font-weight:bold}
+.line em{font-style:normal;font-size:14px;display:block;color:#9e281d;letter-spacing:0}
+#list{border-bottom:1px solid}
+#list>p{padding:2em 0}
+aside{padding:4em 5%;background:var(--m);color:var(--v);display:grid;grid-template-columns:35% 1fr;gap:6%;align-items:center}
+aside img{width:100%;display:block}
+aside p{max-width:26em;margin:1.4em 0}
+aside nav{justify-content:flex-start;gap:2em}
+aside a:hover{color:#623690}
+#print{display:none}
+@media(max-width:900px){
+main{display:block;padding-block:2em}
+.intro{margin-top:1.6em}
+.intro nav{margin-top:1em}
+.line{grid-template-columns:1fr 1.7fr 1fr;gap:.5em}
+.line strong{grid-column:1/3;grid-row:2}
+.line button{grid-row:2;grid-column:3}
+.line span:last-of-type{text-align:right}
+section{padding-block:2.5em}
+.mode{width:100%}
+}
+@media(max-width:600px){
+body{font-size:16px}
+header,footer{font-size:13px}
+aside{display:block;padding-block:2.5em}
+aside img{width:70%;margin-bottom:2em}
+.controls{gap:1em;font-size:15px}
+.controls label{gap:.3em}
+.line{font-size:14px}
+.line button{font-size:15px}
+.line strong{font-size:23px}
+.intro nav{gap:1em}
+aside nav{gap:1em}
+}
+</style>
+<header><a href="../index.html#fest">回作品集</a><nav><a href="#shows">場次表</a><a href="#posters">海報下載</a></nav></header>
+<main>
+<div class="art"><svg viewBox="0 0 1000 756" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="異頻 OFF BAND，字形如聲波起伏">
+<defs><g id="glyphs" fill="#edff38" font-family="Noto Sans CJK TC,sans-serif" font-weight="900"><text x="12" y="448" font-size="493" textLength="972" lengthAdjust="spacingAndGlyphs">異頻</text></g></defs>
+<g id="wave"></g>
+<g font-family="Arial,sans-serif" font-weight="900" fill="#7df7c7" letter-spacing="-16">
+<text x="11" y="722" font-size="290" textLength="972" lengthAdjust="spacingAndGlyphs" transform="translate(120 0) skewX(-10)">OFF BAND</text>
+</g></svg></div>
+<div class="intro"><h1>異頻音樂節</h1>
+<div class="date">09.18–19</div>
+<p>2027 年 9 月 18、19 日<br>南堤舊倉庫群　雙舞台</p>
+<nav><a href="#shows">排我的行程</a><button id="pause">暫停動態</button></nav>
+</div></main>
+<section id="shows">
+<h2>演出場次</h2>
+<div class="controls">
+<div class="mode"><button aria-pressed="true" id="all">全部演出</button><button id="mine" aria-pressed="false">我的行程（0）</button></div>
+<label>日期<select id="day"><option value="">兩天</option><option>9/18</option><option>9/19</option></select></label>
+<label>舞台<select id="stage"><option value="">全部</option><option>倉內</option><option>堤外</option></select></label>
+</div>
+<p id="notice" role="status"></p><div id="list"></div>
+</section>
+<aside id="posters">
+<img src="social.jpg" width="1080" height="1350" style="height:auto" alt="異頻音樂節直式海報，兩日演出名單">
+<div><h2>帶走演出名單</h2>
+<p>深紫底上的「異頻」兩字隨節拍錯開。印在紙上時，字形停在波峰，底下依日期列出演出名單。</p>
+<nav><a href="poster.pdf" download>下載 A3 海報 PDF</a><a href="social.jpg" download>下載社群圖 JPG</a></nav></div>
+</aside>
+<footer><p>自主設計練習。活動、場地及演出者均為虛構，沒有實際售票。</p><a href="../index.html#fest">回作品集</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const wave=$('wave'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduce.matches,phase=0,last=0;
+for(let i=0;i<30;i++){
+ wave.insertAdjacentHTML('beforeend','<svg x="'+(i*32+20)+'" y="0" width="32.3" height="520" viewBox="'+(i*32+20)+' 0 32.3 520" overflow="hidden"><use href="#glyphs"/></svg>');
+}
+function frame(){Array.from(wave.children).forEach((strip,i)=>strip.firstChild.setAttribute('y',Math.round(21*Math.sin(i*.52+phase)+7*Math.cos(i*.12+phase))))}
+function animate(now){
+ if(paused)return;
+ if(now-last>42){phase+=.085;last=now;frame()}
+ requestAnimationFrame(animate)
+}
+function motion(){ $('pause').textContent=paused?'播放動態':'暫停動態';if(!paused)requestAnimationFrame(animate)}
+$('pause').onclick=()=>{paused=!paused;motion()};frame();motion();
+const acts=['退潮電台','折返線','空白磁帶','今晚借光','沿岸噪音','白日低飛','薄霧合唱隊','慢速公路','北窗以南','迴路未接','無人月台','低空訊號'];
+const times=['15:00–15:45','15:30–16:15','16:40–17:30','17:40–18:30','19:00–20:00','19:40–20:40'];
+const events=acts.map((name,i)=>({name,day:i<6?'9/18':'9/19',stage:i%2?'堤外':'倉內',time:times[i%6],i}));
+let saved=new Set(),only=false,local=true;
+try{saved=new Set(JSON.parse(localStorage.getItem('offband27')||'[]').filter(i=>events[i]))}catch{local=false}
+function overlap(a,b){return a.i!==b.i&&a.day===b.day&&a.time.slice(0,5)<b.time.slice(-5)&&b.time.slice(0,5)<a.time.slice(-5)}
+function render(){
+ $('all').setAttribute('aria-pressed',!only);$('mine').setAttribute('aria-pressed',only);$('mine').textContent='我的行程（'+saved.size+'）';
+ let rows=events.filter(e=>(!only||saved.has(e.i))&&(!$('day').value||$('day').value===e.day)&&(!$('stage').value||$('stage').value===e.stage));
+ let clashes=events.filter(e=>saved.has(e.i)&&events.some(b=>saved.has(b.i)&&overlap(e,b)));
+ $('notice').textContent='顯示 '+rows.length+' 場。'+(clashes.length?clashes.length+' 場時間重疊，請確認行程。':'')+(local?'行程只存在這個瀏覽器。':'瀏覽器無法儲存，行程只在本頁有效。');
+ $('list').innerHTML=rows.map(e=>{
+ let on=saved.has(e.i),text=on?'移除':'加入行程';
+ return '<div class="line"><span>'+e.day+'</span><span>'+e.time+'</span><strong>'+e.name+(clashes.includes(e)?'<em>時間重疊</em>':'')+'</strong><span>'+e.stage+'舞台</span><button id="act'+e.i+'" data-act="'+e.i+'" aria-label="'+text+'，'+e.name+'" aria-pressed="'+on+'">'+text+'</button></div>'
+ }).join('')||'<p>'+(saved.size?'這個時段沒有已選場次，請切換日期或舞台。':'還沒排行程。回到「全部演出」，選一場想聽的演出。')+'</p>'
+}
+$('list').onclick=e=>{
+ let b=e.target.closest('button');if(!b)return;
+ let i=+b.dataset.act;saved.has(i)?saved.delete(i):saved.add(i);
+ try{localStorage.setItem('offband27',JSON.stringify([...saved]))}catch{local=false}
+ render();($(b.id)||$('mine')).focus({preventScroll:true})
+};
+for(const id of ['day','stage'])$(id).onchange=render;
+for(const id of ['all','mine'])$(id).onclick=()=>{only=id==='mine';$('day').value=$('stage').value='';render()};
+render();
+</script></html>
