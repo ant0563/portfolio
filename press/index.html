@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>版間印刷｜雙面名片改版</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f1df;--ink:#171715;--red:#ab2d16}
+body{margin:auto;padding:0 5%;max-width:1620px;color:var(--ink);background:var(--paper);font:17px/1.75 Arial,"Noto Sans CJK TC",sans-serif}
+h1,h2,p{margin:0}
+a,button{color:inherit;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+a:hover,button:hover{color:var(--red)}
+:focus-visible{outline:3px solid #1661bd;outline-offset:4px}
+header,footer,nav,.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1em}
+header,footer{padding:1.1em 0;border-bottom:2px solid;font-size:15px}
+header b{letter-spacing:-.045em;font-size:20px}
+main,section{display:grid;grid-template-columns:33% minmax(0,1fr);gap:6%;padding:4vw 0;align-items:start}
+h1{font-size:clamp(60px,8vw,130px);line-height:.98;letter-spacing:-.08em;margin:.22em 0 .34em -.04em}
+h1 span{display:block}
+h2{font-size:clamp(29px,3vw,52px);line-height:1.24;letter-spacing:-.04em}
+small,.bar strong{font-size:15px;color:var(--red);font-weight:bold;letter-spacing:.05em}
+p{max-width:35em;text-wrap:pretty}
+p+p{margin-top:1em}
+button,input{font:inherit;border:none;background:none;border-radius:0;padding:0}
+button,nav a{min-height:44px;display:inline-flex;align-items:center}
+#card{display:block;width:100%;aspect-ratio:5/3;position:relative;perspective:1600px}
+#card svg{position:absolute;width:100%;height:100%;inset:0;backface-visibility:hidden;transition:transform .47s ease-in-out}
+#card svg+svg{outline:1px solid #8f8b7d;transform:rotateY(-180deg)}
+#card.back svg:first-child{transform:rotateY(180deg)}
+#card.back svg+svg{transform:rotateY(0)}
+.bar{padding-top:.9em;border-bottom:1px solid;padding-bottom:.6em}
+#flip{padding:0 1.1em;text-decoration:none;background:var(--ink);color:var(--paper);font-weight:bold}
+#flip:hover{background:var(--red)}
+nav{justify-content:flex-start;margin-top:1.3em}
+section,footer{border-top:2px solid}
+section>div:first-child p{margin-top:1em}
+label{display:block;font-size:15px}
+input{width:100%;font-size:21px;letter-spacing:.025em;border-bottom:1px solid;min-height:48px;margin-bottom:1em;color:inherit}
+form{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6em}
+form>*{min-width:0}
+form>*:nth-child(n+3){grid-column:1/-1}
+footer{border-bottom:0;padding-bottom:4em}
+#status{font-size:15px;color:var(--red)}
+@media(max-width:820px){
+main,section{display:block;padding:2em 0}
+body{font-size:16px}
+h1{font-size:clamp(54px,14vw,88px);margin:.22em 0}
+h1 span{display:inline}
+main>div+div,form,section>div+div{margin-top:1.5em}
+header,footer{font-size:14px}
+header b{font-size:16px}
+form{gap:0 1em}
+nav,.bar{gap:.25em 1em}
+nav{margin-top:.65em}
+small,.bar strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#card svg{transition:none}}
+</style>
+<header><a href="../index.html">回作品集</a><b>BANJIAN PRESS</b></header>
+<main id="preview">
+<div><small>雙面名片改版　／　自主練習</small>
+<h1>版間<span>印刷</span></h1>
+<p>把最醒目的位置留給「版間」。遞名片時先認店名，翻過來，第一眼就能找到剛才接洽的人。</p>
+<nav><a href="#edit">換人套版</a><a href="#files">下載原稿</a></nav></div>
+<div>
+<button type="button" id="card" aria-label="翻到名片背面"><svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="60mm" viewBox="30 30 900 540">
+<rect width="960" height="600" fill="#f14422"/>
+<g font-family="'Noto Sans CJK TC','PingFang TC',sans-serif" font-weight="900" fill="#171715">
+<text x="54" y="387" font-size="364" letter-spacing="-22">版間</text>
+<text x="759" y="184" font-size="126">印<tspan x="759" y="312">刷</tspan></text>
+<path d="M73 429H887" stroke="#171715" stroke-width="7"/>
+<text x="70" y="517" font-family="Arial,Helvetica,sans-serif" font-size="89" letter-spacing="-4" textLength="818" lengthAdjust="spacingAndGlyphs">BANJIAN PRESS</text>
+</g></svg><svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="60mm" viewBox="30 30 900 540">
+<rect width="960" height="600" fill="#f7f1df"/>
+<g font-family="'Noto Sans CJK TC','PingFang TC',sans-serif" fill="#171715">
+<text x="66" y="219" font-size="169" font-weight="900" letter-spacing="-8" id="person">林予安</text>
+<text x="71" y="301" font-size="47" font-weight="700" id="role">印務統籌</text>
+<path d="M73 343H887" stroke="#171715" stroke-width="6"/>
+<text x="71" y="426" font-size="43" font-weight="700">版間印刷</text>
+<text x="71" y="508" font-family="Arial,Helvetica,sans-serif" font-size="43" id="email">an@banjian.example</text>
+<g transform="translate(881 528) rotate(-90)"><text font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="47" letter-spacing="-2" fill="#b22d17" textLength="163" lengthAdjust="spacingAndGlyphs">PRESS</text></g>
+<text x="885" y="119" text-anchor="end" font-weight="900" font-size="54" fill="#b22d17">BJ</text>
+</g></svg></button>
+<div class="bar"><strong id="face" aria-live="polite">正面　店名</strong><button type="button" id="flip">翻到背面</button></div>
+</div></main>
+<section id="edit">
+<div><h2>換一位同事</h2><p>試試四字姓名，看看字級如何配合版面縮小。修改只留在這一頁，下載的背面 SVG 會帶入你填的資料。</p></div>
+<form id="fields">
+<label>姓名（最多四字）<input name="person" required maxlength="4" value="林予安"></label>
+<label>職稱（最多八字）<input name="role" required maxlength="8" value="印務統籌"></label>
+<label>電子信箱<input type="email" name="email" maxlength="40" required value="an@banjian.example"></label>
+<div class="bar"><button type="submit">看套版結果</button><button type="button" id="next">換組範例</button><button type="reset">重設</button></div>
+<p id="status" role="status"></p>
+</form></section>
+<section id="files"><div><h2>從螢幕到紙上</h2></div>
+<div><p>原先把店名、人名和聯絡資料擠在同一面。這次把店名移到朱紅正面，背面沿用同一條左邊線，將姓名、職稱和信箱依序排開。換人時只動背面。</p>
+<p>成品 90 × 54 mm，四邊各留 3 mm 出血。PDF 兩頁依序為正面和背面，使用林予安的範例資料。SVG 保留文字，編輯時請使用 Noto Sans CJK TC 和 Arial。檔案採 RGB，送印前請與印刷廠確認色彩設定並打樣。</p>
+<nav><a href="front.svg" download>正面 SVG</a><a href="back.svg" id="save" download="back.svg">背面 SVG</a><a href="banjian.pdf" download>雙面 PDF（含出血）</a></nav></div></section>
+<footer><p>自主設計示範。印刷店、姓名及信箱皆為虛構，無實際委託。</p><a href="../index.html">回作品集</a></footer>
+<script>
+const get=id=>document.getElementById(id),card=get('card'),form=get('fields'),back=card.lastElementChild;
+function turn(reverse){
+ card.classList.toggle('back',reverse);
+ get('flip').textContent=reverse?'翻到正面':'翻到背面';
+ card.setAttribute('aria-label','名片'+(reverse?'背面，'+[...form.querySelectorAll('input')].map(i=>i.value).join('，'):'正面，版間印刷')+'。'+get('flip').textContent);
+ get('face').textContent=reverse?'背面　聯絡資料':'正面　店名';
+}
+for(const el of [card,get('flip')])el.onclick=()=>turn(!card.classList.contains('back'));
+let url;
+function update(){
+ for(const i of form.querySelectorAll('input')){
+ const t=get(i.name);t.textContent=i.value.trim();
+ i.setCustomValidity(t.textContent?'':'請填寫這一欄');
+ if(i.name==='person')t.setAttribute('font-size',Math.min(169,685/Math.max(1,t.textContent.length*1.1)));
+ if(i.name==='email')t.setAttribute('font-size',Math.min(43,700/Math.max(1,t.getComputedTextLength()/Number(t.getAttribute('font-size')))));
+ }
+ turn(true);
+ const copy=back.cloneNode(true);copy.setAttribute('viewBox','0 0 960 600');
+ if(url)URL.revokeObjectURL(url);
+ url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));get('save').href=url;
+}
+form.oninput=update;
+function preview(){update();card.focus({preventScroll:true});card.scrollIntoView({block:'center'})}
+form.onsubmit=e=>{e.preventDefault();preview()};
+form.onreset=()=>setTimeout(()=>{update();get('status').textContent='已還原林予安的資料。'},0);
+let alternate=false;
+get('next').onclick=()=>{alternate=!alternate;const values=alternate?['歐陽子晴','印前製作','ching@banjian.example']:['林予安','印務統籌','an@banjian.example'];form.querySelectorAll('input').forEach((i,n)=>i.value=values[n]);preview()};
+get('save').onclick=e=>{if(!form.reportValidity())e.preventDefault()};
+turn(false);
+</script>
+</html>

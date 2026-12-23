@@ -24,7 +24,7 @@ figure>a{align-self:center}
 const names=['新作上市','會員限定','父親節書展'],urls=['new','member','books']
 const n=Number(location.search.slice(1))
 if([1,2,3].includes(n))document.body.innerHTML='<article id="b'+n+'"><div><small>潮汐漫畫　／　'+names[n-1]+'</small><h1>'+['夏日回聲','滿 300 折 50','選書八折'][n-1]+'</h1><a href="index.html#'+urls[n-1]+'">'+['試讀第一話','領取折價券','看書單'][n-1]+'　→</a></div>'+ (n===3?'<p>「小滿，爸想聽妳<br>　那首沒寫完的歌。」</p>':'<img alt="" src="'+(n===1?'hero.png':'radio.svg')+'">')+'</article>'
-else document.body.innerHTML=`<main><a href="../index.html#work">← 回作品集</a>
+else document.body.innerHTML=`<main><a href="../summer.html#work">← 回作品集</a>
 <h1>宣傳橫幅</h1><p>點選橫幅可進入活動頁。下方尺寸連結可下載原圖。</p>
 ${names.map((name,i)=>`<figure><figcaption><h2>0${i+1}　${name}</h2>
 <a download href="banner${i+1}.png" aria-label="下載${name} 1200 × 400">1200 × 400 ↓</a>

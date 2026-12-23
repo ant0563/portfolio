@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="60mm" viewBox="0 0 960 600">
+<rect width="960" height="600" fill="#f7f1df"/>
+<g font-family="'Noto Sans CJK TC','PingFang TC',sans-serif" fill="#171715">
+<text x="66" y="219" font-size="169" font-weight="900" letter-spacing="-8" id="person">林予安</text>
+<text x="71" y="301" font-size="47" font-weight="700" id="role">印務統籌</text>
+<path d="M73 343H887" stroke="#171715" stroke-width="6"/>
+<text x="71" y="426" font-size="43" font-weight="700">版間印刷</text>
+<text x="71" y="508" font-family="Arial,Helvetica,sans-serif" font-size="43" id="email">an@banjian.example</text>
+<g transform="translate(881 528) rotate(-90)"><text font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="47" letter-spacing="-2" fill="#b22d17" textLength="163" lengthAdjust="spacingAndGlyphs">PRESS</text></g>
+<text x="885" y="119" text-anchor="end" font-weight="900" font-size="54" fill="#b22d17">BJ</text>
+</g></svg>
