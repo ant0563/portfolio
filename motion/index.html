@@ -20,28 +20,98 @@ video.portrait{width:auto;max-width:100%;margin:auto}
 footer{margin:16px 0 45px;flex-wrap:wrap}
 p{margin:0}
 @media(max-width:720px){video:not(.portrait){aspect-ratio:16/11.5;object-position:top}header{font-size:14px}section{margin:24px 0 12px}nav{width:100%;font-size:15px;gap:5px}footer{font-size:14px}video.portrait{max-height:60svh}}
+
+video{max-height:61svh;width:auto;max-width:100%;margin:auto}
+main{max-width:1220px}
+#screen{background:#152028;position:relative}
+#screen img{display:block;margin:auto;max-width:100%;max-height:61svh}
+#screen img[hidden],video[hidden]{display:none}
+#screen button{display:block;width:100%;padding:0;border:0}
+#screen button:focus-visible{outline:4px solid #b97600}
+#edit{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+#edit button{font-weight:bold}
+#edit span{margin-left:auto}
+#timeline{position:relative;background:#152028;line-height:0}
+#timeline img{width:100%;height:clamp(50px,5vw,74px);object-fit:fill}
+#timeline input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;background:none;cursor:ew-resize}
+input::-webkit-slider-thumb{appearance:none;width:5px;height:clamp(50px,5vw,74px);background:#ff5221;outline:1px solid white}
+input::-moz-range-thumb{width:5px;height:54px;background:#ff5221;border-radius:0}
+#beats{display:flex;justify-content:space-between;border-bottom:1px solid;gap:6px}
+#beats button[aria-current=true]{border-color:#c24818}
+aside{border-top:1px solid;padding:26px 0 60px;display:grid;grid-template-columns:35% 1fr;gap:15px}
+aside h2{margin:0}aside p{margin-bottom:12px}
+@media(max-width:720px){video:not(.portrait){aspect-ratio:auto}#edit{gap:10px;font-size:14px}#beats{font-size:14px}aside{display:block}aside h2{margin-bottom:15px}#timeline{overflow:hidden}#timeline img{height:auto;min-height:34px}}
 </style>
 <main>
 <header><a href="../index.html#motion">← 回作品集</a><span>動態廣告　／　虛構產品練習</span></header>
 <section><h1>折日 FOLD　折疊桌燈</h1>
 <nav aria-label="切換影片"><button aria-pressed="true">橫版 16:9</button><button aria-pressed="false">直版 9:16</button><button aria-pressed="false">動態海報 4:5</button></nav></section>
-<video src="ad.mp4" controls playsinline muted preload="metadata" poster="cover.jpg" aria-label="折疊桌燈橫版廣告"></video>
+<div id="screen"><button aria-label="播放折日廣告"><img src="cover.jpg" alt="折日雙轉軸桌燈"></button><video hidden src="ad.mp4" playsinline muted preload="auto" poster="cover.jpg" aria-label="折疊桌燈橫版廣告"></video></div>
+<div id="edit"><button id="play">▶ 播放</button><output>0.0 / 15 秒</output><span>拖曳分鏡</span><button id="full">全螢幕</button></div>
+<div id="timeline"><img alt="" src="ad-strip.jpg"><input type="range" min="0" max="15" step="0.01" value="0" aria-label="拖曳分鏡預覽"></div>
+<div id="beats"></div>
 <footer><p aria-live="polite">15 秒　／　雙轉軸展開，依序展示三段亮度，再收回底座。</p>
 <a download href="ad.mp4">下載橫版 MP4 ↓</a></footer>
-</main>
+<aside><h2>製作產品短片</h2><div><p>請提供產品各角度照片、操作步驟、尺寸和要刊登的平台。這支示範片用雙轉軸展開的動作，把收納和調光串在一起。</p><p>可交付橫直版各 15 秒、循環海報 8 秒，皆為靜音 MP4。實物拍攝、精密建模、配樂授權與其他語言版本另估。</p></div></aside></main>
 <script>
-const v=document.querySelector('video'),a=document.querySelector('footer a'),buttons=document.querySelectorAll('button')
+const v=document.querySelector('video'),a=document.querySelector('footer a'),buttons=document.querySelectorAll('nav button')
 buttons.forEach((button,i)=>button.onclick=()=>{
  const file=['ad','reel','poster'][i]+'.mp4',name=['橫版','直版','海報'][i]
  buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
  v.removeAttribute('poster')
  v.classList.toggle('portrait',i>0)
  v.loop=i===2
- v.src=file
+ if(blobURL)URL.revokeObjectURL(blobURL)
+ blobURL=null;fallback=null;v.onloadedmetadata=sync
+ v.src=file;v.load()
  v.setAttribute('aria-label','折疊桌燈'+name)
  a.href=file
  a.textContent='下載'+name+' MP4 ↓'
  document.querySelector('p').textContent=i===2?'8 秒循環　／　折疊桌燈從展開到收合，連續播放。':'15 秒　／　雙轉軸展開，依序展示三段亮度，再收回底座。'
- v.play().catch(()=>{})
+ duration=i===2?8:15
+ range.max=duration
+ document.querySelector('#timeline img').src=file.replace('.mp4','-strip.jpg')
+ reveal();sync()
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)start()
 })
+
+let duration=15
+const range=document.querySelector('input'),play=document.querySelector('#play'),cover=document.querySelector('#screen button'),beats=document.querySelector('#beats')
+const times=[0,2,4.4,6.3,8.4,11.9]
+function reveal(){v.hidden=false;cover.hidden=true;cover.style.display='none'}
+function start(){reveal();v.play().catch(()=>sync())}
+let blobURL=null,fallback=null,target=0
+function seek(time){
+ reveal();v.pause();target=time
+ if(!v.readyState){v.onloadedmetadata=()=>{v.onloadedmetadata=sync;seek(target)};return}
+ if(time>0&&!blobURL&&(!v.seekable.length||v.seekable.end(0)<time)){
+  const url=v.src
+  if(!fallback)fallback=fetch(url).then(r=>r.blob()).then(blob=>{
+   if(v.src!==url)return
+   blobURL=URL.createObjectURL(blob)
+   v.onloadedmetadata=()=>{v.onloadedmetadata=sync;v.currentTime=target}
+   v.src=blobURL
+  }).catch(()=>{fallback=null;v.currentTime=target})
+  return
+ }
+ v.currentTime=time;sync()
+}
+function sync(){
+ let t=v.currentTime
+ range.value=t
+ document.querySelector('output').textContent=t.toFixed(1)+' / '+duration+' 秒'
+ play.textContent=v.paused?'▶ 播放':'Ⅱ 暫停'
+ const active=times.filter(x=>x*duration/15<=t+.01).length-1
+ Array.from(beats.children).forEach((b,i)=>b.setAttribute('aria-current',i===active))
+}
+;['收納','展開','微光','柔光','明亮','收合'].forEach((text,i)=>{
+ const b=document.createElement('button');b.textContent=text;b.onclick=()=>seek(times[i]*duration/15);beats.append(b)
+})
+cover.onclick=()=>{start();play.focus({preventScroll:true})}
+play.onclick=v.onclick=()=>v.paused?start():v.pause()
+range.oninput=()=>seek(+range.value)
+document.querySelector('#full').onclick=()=>{reveal();if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});else v.webkitEnterFullscreen?.()}
+document.addEventListener('fullscreenchange',()=>v.controls=!!document.fullscreenElement)
+v.onplay=v.onpause=v.ontimeupdate=v.onloadedmetadata=sync
+sync()
 </script></html>

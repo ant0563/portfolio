@@ -2,6 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1380px;padding:20px 5%;color:#192844;background:#f6f7f9;font:15px Arial,sans-serif;font-variant-numeric:tabular-nums}button,a,select,input{background:transparent;color:inherit;font:inherit;border:none;border-radius:0;text-decoration:none;padding:10px 0;min-height:42px;cursor:pointer}select,input{border-bottom:1px solid #8991a0;max-width:100%;background:#fff;padding:10px;cursor:auto}a:hover,button:hover{text-decoration:underline}header,nav,footer,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header,footer{justify-content:space-between;font-size:13px}nav{border-bottom:2px solid #192844;gap:32px}nav b{font:bold 25px serif;margin-right:auto;letter-spacing:3px}nav button{padding:17px 0}nav .on{color:#244ace;font-weight:bold;border-bottom:4px solid;padding-bottom:13px}h1{font-size:34px;margin:0 auto 0 0}section{margin:36px 0 25px;display:flex;align-items:baseline;flex-wrap:wrap;gap:20px}strong{font-size:52px;font-weight:400;letter-spacing:-2px;color:#244ace}small,footer,aside{color:#505d73;font-size:13px}aside{line-height:1.9;margin:12px 0}em{font-style:normal;color:#244ace}.action{background:#244ace;padding:11px 18px;color:white}.push{margin-left:auto}table{width:100%;border-collapse:collapse;margin:18px 0;text-align:left}td,th{padding:10px 6px;border-bottom:1px solid #d0d5de;overflow-wrap:anywhere}td:last-child{text-align:right}th{font-size:13px;background:#e6eaf3;font-weight:400}td button{color:#244ace;margin-left:14px}footer{margin-top:40px;border-top:1px solid}dialog{width:min(430px,94%);padding:24px;border:0;color:inherit}dialog::backdrop{background:#19284488}label,label input,label select{display:block;width:100%;margin:10px 0 18px}#error{color:#aa2211}#msg{margin-top:12px;color:#244ace}
 @media(max-width:760px){nav{gap:18px}nav b{font-size:19px;letter-spacing:0}h1{font-size:25px}strong{font-size:34px}section{gap:9px;margin:22px 0}.row{gap:10px}.row input{width:55%;flex-grow:1}thead{display:none}table,tbody{display:block}tr{display:flex;flex-wrap:wrap;gap:8px 15px;border-top:1px solid #bbc4d4;padding:12px 0;align-items:baseline}td{border:0;padding:0}td:first-child{color:#244ace}td:nth-child(2){font-weight:bold}td:last-child{margin-left:auto}td:before{content:attr(data);font-size:12px;color:#505d73;margin-right:4px}footer{gap:5px}button{font-size:14px}}
+#forecast{border-top:2px solid;padding:15px 0;max-width:740px}#forecast input{display:block;width:100%;accent-color:#244ace;padding:0}#forecast label{margin-bottom:4px}.strip{display:flex;height:23px;margin:8px 0 14px}.strip>*{transition:width .2s;background:#c5d0e4}.strip b{background:#192844}.strip i{background:#244ace}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <header><a href="../index.html#ops">← 作品集</a>操作示範・資料皆為虛構</header>
 <nav><b>汀線文具</b><button onclick="show(0)">訂單</button><button onclick="show(1)">庫存</button><button onclick="show(2)">報表</button></nav>
@@ -19,7 +21,23 @@ dlg.close();show(mode);$('#msg').textContent=text}
 function restore(){if(confirm('清除變更，還原虛構訂單與庫存？'))try{commit(seed(),'已還原')}catch(e){alert(e.message)}}
 function show(n){mode=n;$('#msg').textContent='';document.querySelectorAll('nav button').forEach((b,i)=>b.className=i===n?'on':'')
 let count=[db.o.filter(r=>!r[4]).length,names.filter((_,i)=>available(i)<10).length,sum(db.o,r=>r[4]*r[3]*price[r[2]])]
-$('main').innerHTML=`<section><h1>${['訂單明細','庫存盤點','出貨報表'][n]}</h1>${['待出貨','可售不足 10 件','累計出貨金額'][n]} <strong>${fmt(count[n])}</strong>${['筆','項','元'][n]}</section>`+(n===0?`<div class=row><input type=search aria-label="搜尋" placeholder="單號、客戶或商品" oninput="draw()"><select onchange="draw()" aria-label="狀態"><option>全部狀態</option><option>待出貨</option><option>已出貨</option></select><button class=push onclick="upload()">匯入 CSV</button><button class=action onclick="edit()">新增訂單</button></div>`:`<aside>${n===1?'接單先保留數量，出貨後才扣除在庫件數。':'統計全部已出貨訂單，金額按商品單價計算，未包含運費。'}</aside>`)+'<div id=list></div>';draw()}
+$('main').innerHTML=`<section><h1>${['訂單明細','庫存盤點','出貨報表'][n]}</h1>${['待出貨','可售不足 10 件','累計出貨金額'][n]} <strong>${fmt(count[n])}</strong>${['筆','項','元'][n]}<a href="#forecast" style="font-size:14px;text-decoration:underline">預演出貨 ↓</a></section>`+(n===0?`<div class=row><input type=search aria-label="搜尋" placeholder="單號、客戶或商品" oninput="draw()"><select onchange="draw()" aria-label="狀態"><option>全部狀態</option><option>待出貨</option><option>已出貨</option></select><button class=push onclick="upload()">匯入 CSV</button><button class=action onclick="edit()">新增訂單</button></div>`:`<aside>${n===1?'接單先保留數量，出貨後才扣除在庫件數。':'統計全部已出貨訂單，金額按商品單價計算，未包含運費。'}</aside>`)+'<div id=list></div><div id=forecast></div>';draw();forecast()}
+function forecast(){
+ const box=$('#forecast')
+ box.innerHTML=`<div class=row><h2>出貨預演</h2><select aria-label="預演品項" id=product>${names.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div>
+ <label>預計出貨 <output id=batch></output> 件<input type=range id=units min=0 step=1></label>
+ <div class=strip><b></b><i></i><u></u></div><div id=result aria-live=polite></div>
+ <aside>按件數試算，不更動訂單。若可售量不足 10 件，請至庫存頁補貨。</aside>`
+ const sel=$('#product'),units=$('#units')
+ function update(){
+  let i=+sel.value,m=db.s[i],h=held(i),q=+units.value,a=available(i)
+  $('#batch').textContent=q
+  ;[q,h-q,a].forEach((num,j)=>$('.strip').children[j].style.width=100*num/(m||1)+'%')
+  $('#result').innerHTML=`<div class=row><b>出貨 ${q}</b><em>仍保留 ${h-q}</em>可售 ${a}</div><p>在庫 ${m} → ${m-q} 件　預計出貨額 NT$ ${fmt(q*price[i])}</p>`
+ }
+ function pick(){units.max=held(+sel.value);units.value=units.max;units.disabled=!+units.max;update()}
+ sel.onchange=pick;units.oninput=update;pick()
+}
 function draw(){let head,lines,buttons=[]
 if(!mode){head=['單號','客戶','商品','件數','金額','狀態'];let q=$('main input').value.trim().toLowerCase(),s=$('main select').selectedIndex
 lines=db.o.flatMap(([id,c,i,num,state],k)=>{if((s&&s!==state+1)||![id,c,names[i],sku(i)].some(x=>x.toLowerCase().includes(q)))return []

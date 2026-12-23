@@ -2,11 +2,18 @@
 <style>
 body{margin:0;color:#122e47;background:#e4e6e6;font:16px/1.6 system-ui,sans-serif}main{max-width:1280px;width:min(100%,max(540px,calc((100svh - 174px)*1.777)));margin:auto}header,nav{display:flex;align-items:center;justify-content:space-between;padding:14px 3%;gap:14px}a,button{font:inherit;color:inherit;text-underline-offset:5px}button{padding:11px 5px;border:0;background:none;cursor:pointer}button:disabled{opacity:.42;cursor:default}a:first-child{margin-right:auto;text-decoration:none}a:hover,button:enabled:hover{text-decoration:underline}figure{margin:0;overflow:auto}img{width:100%;display:block;aspect-ratio:16/9}small{display:block;text-align:center;padding-bottom:12px}
 @media(max-width:680px){body{font-size:14px}main{margin-top:6vh}img{cursor:zoom-in}img.big{width:165%;cursor:zoom-out}figure{scrollbar-width:thin}}
+body{background:#f0ede6}#summary{margin:0 3% 14px;font-weight:bold}section{margin:20px 3%;padding:12px 0 34px;border-top:2px solid}h1{font: bold 32px serif}label{display:block;margin:14px 0}input{width:100%;display:block;accent-color:#934316;margin:0;height:40px}#compare div{background:#dbd7cc;margin:6px 0 18px}#compare i{display:block;height:18px;background:#122e47;transition:width .2s}#compare #bar{background:#98441a}#delta{font-size:24px;margin:0;color:#86380d}section small{text-align:left}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <main><header><a href="../index.html#deck">← 作品集</a><a href="report.pdf" download>下載 PDF</a><a href="report.pptx" download>下載 PPTX</a></header>
 <figure tabindex="0"><img src="cover.jpg" alt="門市營運報告"></figure>
-<nav><button>← 上一頁</button><output aria-live="polite"></output><button>下一頁 →</button></nav>
-<small>禾里選物與數據皆為虛構。<span></span></small></main>
+<nav><button>← 上一頁</button><output aria-live="polite"></output><button>下一頁 →</button></nav><p id=summary aria-live=polite></p>
+<small>禾里選物與數據皆為虛構。<span></span></small>
+<section><h1>毛利還差多少？</h1><p>以第二季全店營收 1,200 萬元、毛利 440 萬元為基準。假設全店達到北區試辦目標，看看需要多賺多少毛利。</p>
+<label>單季營收 <b id=sales></b> 萬元<input id=turn type=range min=800 max=1600 step=10 value=1200></label>
+<label>毛利率 <b id=rate></b>%<input id=margin type=range min=30 max=45 step=0.5 value=38></label>
+<div id=compare aria-live=polite>第二季毛利　440 萬元<div><i style="width:61.111%"></i></div>試算毛利　<b id=estimate></b> 萬元<div><i id=bar></i></div><p id=delta></p></div>
+<button onclick="defaults()">回到試辦目標 ↺</button><small>試算僅供比較，不會更動下載的簡報。</small></section></main>
 <script>
 const [prev,next]=document.querySelectorAll('button'),img=document.querySelector('img'),frame=document.querySelector('figure')
 let n=1
@@ -14,13 +21,22 @@ function show(i){
 n=Math.max(1,Math.min(6,i))
 img.src=n===1?'cover.jpg':n+'.jpg'
 img.alt=['第一季營收一千萬元，第二季一千兩百萬元','北區貢獻六成的營收增額','毛利從四百萬增至四百四十萬元','家電營收占比增加，毛利率下降至百分之三十六點七','北區兩家店試辦四週，毛利率目標百分之三十八','提請核准調整補貨順序，維持原預算'][n-1]
-frame.scrollLeft=0
+frame.scrollLeft=0;document.querySelector("#summary").textContent=img.alt+"。"
 prev.disabled=n===1;next.disabled=n===6
 document.querySelector('output').textContent=n+' / 6'
 }
 function resize(){document.querySelector('span').textContent=innerWidth<=680?'點圖放大或縮小。':'可用方向鍵翻頁。'}
  img.onclick=()=>img.classList.toggle('big');resize();onresize=resize
 prev.onclick=()=>show(n-1);next.onclick=()=>show(n+1)
-onkeydown=e=>{if(e.altKey||e.metaKey||e.ctrlKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(n+(e.key==='ArrowRight'?1:-1))}}
+onkeydown=e=>{if(e.target.tagName==="INPUT"||e.altKey||e.metaKey||e.ctrlKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(n+(e.key==='ArrowRight'?1:-1))}}
 show(1)
+const by=id=>document.getElementById(id)
+function calc(){
+ const a=+by('turn').value,b=+by('margin').value,g=a*b/100,d=g-440
+ by('sales').textContent=a.toLocaleString('en-US');by('rate').textContent=b
+ by('estimate').textContent=g.toFixed(2);by('bar').style.width=g/7.2+'%'
+ by('delta').textContent=d===0?'與第二季持平':`比第二季${d>0?'多':'少'} ${Math.abs(d).toFixed(2)} 萬元`
+}
+function defaults(){by('turn').value=1200;by('margin').value=38;calc()}
+by('turn').oninput=by('margin').oninput=calc;calc()
 </script></html>

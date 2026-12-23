@@ -1,0 +1,28 @@
+@media screen{
+body{background:#fbf2e1;color:#531126}
+header,#book,main{background:#481127;color:#fff1d8}
+header a{text-decoration:none}a:hover{text-decoration:underline}
+main{display:grid;grid-template-columns:36% 64%;align-items:end}
+main img{grid-column:2;grid-row:1;height:69svh;object-position:60%}
+h1{position:static;grid-column:1;grid-row:1;margin:0 0 12% 14%;font-size:10vw}
+h1 i{font-size:.35em;color:#f7bb89}
+#menu img{object-position:55%}
+#seats{display:block;border-top:1px solid #c8b39b;padding-top:4vw}
+#seats>div{display:grid;grid-template-columns:38% 56%;justify-content:space-between;align-items:center}
+#seats p{max-width:20em}#seats button{background:none;color:inherit;min-width:auto;text-align:left;border:0;border-top:1px solid #c9ac95;width:100%;display:flex;justify-content:space-between;gap:1em;align-items:center}
+#seats button span{font-size:.8em}#seats button:disabled{opacity:.5;cursor:default}
+#seats button[aria-pressed=true]{color:#982e12;font-weight:bold}
+#seats button[aria-pressed=true] span::after{content:'　已選'}
+#seats svg{width:100%;background:#f4e4cb;color:#531126}
+#seats svg text{fill:currentColor;font:16px Georgia,serif;letter-spacing:1px}
+#seats svg .desk{cursor:pointer;color:#752c32}
+#seats svg .desk.selected{color:#8e2711}
+#seats svg .desk.selected rect{fill:currentColor}
+#seats svg .desk.selected text{fill:#fff1d8}
+#seats svg .disabled{opacity:.35;cursor:default}
+#seats h2{font-size:clamp(28px,3vw,60px)}#seats select{display:inline;min-width:5em;color-scheme:light;margin-left:1em}
+#seatSummary{color:#ffc796;margin:0}button:disabled{cursor:default}
+@media(max-width:800px){main{display:flex;flex-direction:column-reverse;align-items:start}main img{height:45svh}h1{margin:5vw 5vw 6vw;font-size:15vw;display:flex;width:90%;align-items:baseline;justify-content:space-between}#seats>div{display:flex;flex-direction:column}#seats>div>div{width:100%}#seats svg{margin-top:1em}}
+@media(prefers-reduced-motion:no-preference){h1{animation:arrive .9s both}main img{animation:openroom 1.1s both}.desk path,.desk rect{transition:transform .4s,fill .4s}.selected>path:first-child{transform:translateY(-7px)}.selected g path{transform:translateY(-7px)}@keyframes arrive{from{opacity:0;transform:translateY(22px)}}@keyframes openroom{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
+}
+@media print{#seats{display:none}}

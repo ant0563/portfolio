@@ -73,6 +73,24 @@ aside img{width:70%;margin-bottom:2em}
 .intro nav{gap:1em}
 aside nav{gap:1em}
 }
+
+#list h3{font:bold clamp(30px,4vw,62px)/1 Arial;margin:1em 0 .4em;letter-spacing:-.04em}
+#list h3 small{font-size:16px;margin-left:1em}
+.run{padding:18px 0 34px}
+.track{position:relative;height:54px;margin:4px 0 4px 62px;background:#eae6ed}
+.track>span{position:absolute;left:-62px;line-height:54px}
+.track button{position:absolute;height:100%;background:var(--v);color:var(--y);text-decoration:none;font-weight:bold;font-size:clamp(12px,1.18vw,18px);overflow:hidden}
+.track button[aria-pressed=true]{background:var(--m);color:var(--v)}
+.track button.hot{background:var(--y);color:var(--v)}
+.track button:hover{background:#6441a9;color:white}
+.track i{position:absolute;height:100%;width:2px;background:#d52b50;pointer-events:none}
+.run input{display:block;width:calc(100% - 62px);margin:0 0 0 62px;accent-color:var(--v);height:30px;cursor:ew-resize}
+.readout{display:flex;align-items:center;gap:1em;margin-bottom:12px;flex-wrap:wrap}
+.readout b{font:bold 2em Arial;font-variant-numeric:tabular-nums}
+.run output{font-size:16px}
+.ticks{display:flex;justify-content:space-between;margin-left:62px;font-variant-numeric:tabular-nums;font-size:13px}
+@media(max-width:740px){.track button{writing-mode:vertical-rl;letter-spacing:1px;font-size:14px}.track{height:106px}.track button{display:grid;place-items:center}.track>span{line-height:106px}.readout{gap:4px 14px}.readout output{width:100%;min-height:48px}.ticks{font-size:11px}.track,.ticks{margin-left:43px}.run input{margin-left:43px;width:calc(100% - 43px)}.track>span{left:-43px}}
+@media(prefers-reduced-motion:no-preference){.track button{transition:background .2s,color .2s}.line:focus-within{animation:flash .75s}@keyframes flash{from{background:var(--y)}to{background:transparent}}}
 </style>
 <header><a href="../index.html#fest">回作品集</a><nav><a href="#shows">場次表</a><a href="#posters">海報下載</a></nav></header>
 <main>
@@ -124,18 +142,50 @@ const events=acts.map((name,i)=>({name,day:i<6?'9/18':'9/19',stage:i%2?'堤外':
 let saved=new Set(),only=false,local=true;
 try{saved=new Set(JSON.parse(localStorage.getItem('offband27')||'[]').filter(i=>events[i]))}catch{local=false}
 function overlap(a,b){return a.i!==b.i&&a.day===b.day&&a.time.slice(0,5)<b.time.slice(-5)&&b.time.slice(0,5)<a.time.slice(-5)}
+const positions={'9/18':30,'9/19':30}
+function mins(str){return (+str.slice(0,2)-15)*60 + +str.slice(-2)}
+function chart(day,rows){
+ const track=stage=>'<div class="track"><span>'+stage+'</span>'+rows.filter(e=>e.stage===stage).map(e=>{
+ const start=mins(e.time.slice(0,5)),end=mins(e.time.slice(-5))
+ return '<button data-jump="'+e.i+'" aria-label="查看 '+e.name+' '+e.time+'" aria-pressed="'+saved.has(e.i)+'" data-start="'+start+'" data-end="'+end+'" style="left:'+start/340*100+'%;width:'+(end-start)/340*100+'%">'+e.name+'</button>'
+ }).join('')+'<i></i></div>'
+ return '<div class="run" data-day="'+day+'"><div class="readout"><b></b>拖曳時間看演出<output></output></div>'+['倉內','堤外'].filter(stage=>rows.some(e=>e.stage===stage)).map(track).join('')+
+ '<input aria-label="'+day+' 演出時間" type="range" min="0" max="340" step="5" value="'+positions[day]+'"><div class="ticks"><span>15:00</span><span>20:40</span></div></div>'
+}
+function tune(run){
+ const m=+run.querySelector('input').value
+ positions[run.dataset.day]=m
+ const time=(15+Math.floor(m/60))+':'+String(m%60).padStart(2,'0')
+ run.querySelector('b').textContent=time
+ run.querySelector('input').setAttribute('aria-valuetext',time)
+ let now=[]
+ run.querySelectorAll('i').forEach(i=>i.style.left=m/340*100+'%')
+ run.querySelectorAll('button').forEach(b=>{
+ const on=m>=+b.dataset.start&&m<+b.dataset.end
+ b.classList.toggle('hot',on)
+ if(on) now.push(events[b.dataset.jump].stage+'・'+b.textContent)
+ })
+ run.querySelector('output').textContent=now.join('　／　')||(m===340?'當日演出結束':'目前所選場次在這個時間沒有演出')
+}
+$('list').oninput=e=>{if(e.target.matches('input'))tune(e.target.closest('.run'))}
 function render(){
  $('all').setAttribute('aria-pressed',!only);$('mine').setAttribute('aria-pressed',only);$('mine').textContent='我的行程（'+saved.size+'）';
  let rows=events.filter(e=>(!only||saved.has(e.i))&&(!$('day').value||$('day').value===e.day)&&(!$('stage').value||$('stage').value===e.stage));
  let clashes=events.filter(e=>saved.has(e.i)&&events.some(b=>saved.has(b.i)&&overlap(e,b)));
  $('notice').textContent='顯示 '+rows.length+' 場。'+(clashes.length?clashes.length+' 場時間重疊，請確認行程。':'')+(local?'行程只存在這個瀏覽器。':'瀏覽器無法儲存，行程只在本頁有效。');
- $('list').innerHTML=rows.map(e=>{
+ $('list').innerHTML=rows.map((e,j)=>{
  let on=saved.has(e.i),text=on?'移除':'加入行程';
- return '<div class="line"><span>'+e.day+'</span><span>'+e.time+'</span><strong>'+e.name+(clashes.includes(e)?'<em>時間重疊</em>':'')+'</strong><span>'+e.stage+'舞台</span><button id="act'+e.i+'" data-act="'+e.i+'" aria-label="'+text+'，'+e.name+'" aria-pressed="'+on+'">'+text+'</button></div>'
+ const intro=rows[j-1]?.day===e.day?'':((!$('day').value?'<h3>'+e.day+'<small>'+(e.day==='9/18'?'星期六':'星期日')+'</small></h3>':'')+chart(e.day,rows.filter(a=>a.day===e.day)))
+ return intro+'<div class="line"><span>'+e.day+'</span><span>'+e.time+'</span><strong>'+e.name+(clashes.includes(e)?'<em>時間重疊</em>':'')+'</strong><span>'+e.stage+'舞台</span><button id="act'+e.i+'" data-act="'+e.i+'" aria-label="'+text+'，'+e.name+'" aria-pressed="'+on+'">'+text+'</button></div>'
  }).join('')||'<p>'+(saved.size?'這個時段沒有已選場次，請切換日期或舞台。':'還沒排行程。回到「全部演出」，選一場想聽的演出。')+'</p>'
+ $('list').querySelectorAll('.run').forEach(tune)
 }
 $('list').onclick=e=>{
  let b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-jump')){
+ const row=$('act'+b.dataset.jump)
+ row.focus({preventScroll:true});row.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});return
+ }
  let i=+b.dataset.act;saved.has(i)?saved.delete(i):saved.add(i);
  try{localStorage.setItem('offband27',JSON.stringify([...saved]))}catch{local=false}
  render();($(b.id)||$('mine')).focus({preventScroll:true})

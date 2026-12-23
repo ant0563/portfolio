@@ -7,3 +7,25 @@ header,nav,figcaption,.bar,.filter,footer,.steps,.links{display:flex;align-items
 @page{size:A4;margin:12mm}
 @media print{body{padding:0;background:white}header,main,.bar,footer,.links{display:none}.entry,.entry[hidden]{display:block;height:135mm;border-top:1pt solid;padding:4mm 0;break-inside:avoid}.entry:nth-child(even){break-after:page}.lead{display:block}.lead img{height:95mm;object-fit:contain;object-position:left;margin:0 0 3mm}.lead b{display:inline;font:700 18pt var(--book);margin-right:5mm}.lead small{float:right;margin-top:2mm}.entry p{font:10pt/1.55 sans-serif}.print{display:inline;color:var(--red);font-size:10pt}}
 @media print{.entry:nth-child(even)::after{content:"Folio.　／　自主設計提案　　品牌及資料均為虛構";position:absolute;bottom:0;font-size:9pt;color:#555}.entry{position:relative}.lead img{height:89mm}}
+@media screen{
+main{background:var(--paper,#f8f6ef);color:var(--title,#10213a);margin-inline:-4vw;padding-inline:4vw}
+.intro a,main button:hover,main a:hover{color:inherit}
+#hero{display:block;overflow:hidden;touch-action:pan-y}
+#hero img{background:transparent}
+.entry{position:relative}
+.entry .lead img{object-fit:contain;object-position:left}
+#pay .lead img,#ops .lead img{object-fit:cover;object-position:top}
+#pay .lead img{object-position:top}
+#pay .lead{overflow:hidden}
+.steps button{border-bottom:1px solid transparent}
+.steps button:hover{border-color:currentColor;text-decoration:none}
+@media(max-width:760px){main{margin-inline:-5vw;padding-inline:5vw}.filter{display:grid;grid-template-columns:auto 1fr 1fr;width:100%;gap:0 4vw}.filter button{text-align:left}.filter button:first-child{grid-row:span 2}.lead img{max-height:55vw}.entry .lead img{object-position:center}}
+@media(prefers-reduced-motion:no-preference){
+main{transition:background-color .48s,color .48s}
+.lead img{transition:transform .55s cubic-bezier(.25,.7,.21,1)}
+.lead:hover img{transform:translateX(5px)}
+.intro h1{animation:ink-in .75s both}
+@keyframes ink-in{from{clip-path:inset(0 0 90% 0)}to{clip-path:inset(0)}}
+}
+}
+@media screen and (max-width:760px){#pay .lead img,#ops .lead img{object-position:50% 42%;height:65vw;max-height:65vw}}

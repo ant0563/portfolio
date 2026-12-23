@@ -54,6 +54,46 @@ figure>img{height:auto;max-height:166mm;object-fit:contain}
 h1{font-size:34pt}h2{font-size:25pt}
 .tests{padding:6%}.colors span,figcaption{font-size:11pt}
 }
+@media screen{
+html{background:#123f32}
+body{background:#f8f5ea}
+header,article{background:var(--g);color:var(--w)}
+article{margin:0;padding-inline:5%;border-color:#779b88}
+header a:hover,article a:hover{color:var(--r)}
+#store{background:#f1b7a2;padding:5%;margin:0;border:none}
+article>figure>img{display:none}
+}
+.scene{container-type:inline-size;background:#1b503f;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.scene:active{cursor:grabbing}
+.view{height:72cqw;perspective:200cqw;position:relative}
+.carton,.carton *{position:absolute;transform-style:preserve-3d}
+.carton{width:30.72cqw;height:49.92cqw;left:34.64%;top:15.33%;transform:rotateX(-18deg) rotateY(var(--yaw,-32deg))}
+.carton,.lid,.wing,.tongue{transition:transform .7s cubic-bezier(.24,.74,.27,1)}
+.scene.dragging .carton{transition:none}
+.carton>i,.lid{width:100%;height:100%;background-image:url(box.svg);background-size:120.96cqw 117.12cqw;background-position:var(--px) -33.6cqw;background-color:var(--r)}
+.carton .a{--px:-11.52cqw;transform:translateZ(10.56cqw)}
+.carton .b{--px:-63.36cqw;transform:rotateY(180deg) translateZ(10.56cqw)}
+.carton .s{width:21.12cqw;left:4.8cqw;--px:-42.24cqw;transform:rotateY(90deg) translateZ(15.36cqw)}
+.carton .l{--px:-94.08cqw;transform:rotateY(-90deg) translateZ(15.36cqw)}
+.s:after,.b:after{content:"";position:absolute;inset:0;background:#481b0b30}
+.carton .l:after{background:#49150714}
+.carton>i:not(.seam):before,.lid:before{content:"";position:absolute;inset:0;background:#e5ceac;transform:translateZ(-.07cqw) rotateY(180deg);backface-visibility:hidden}.carton>i.a:before{background:#ad7753}.carton>i.s:before{background:#845b3d}.carton>i.b:before{background:#a47653}.floor{width:100%;height:21.12cqw;bottom:0;background:#a88b69;transform:rotateX(90deg) translateY(10.56cqw);transform-origin:bottom}.carton .seam{width:5.76cqw;background:#ba745b;transform:translate3d(.03cqw,0,10.56cqw) rotateY(90deg);transform-origin:left}
+.lid{height:21.12cqw;bottom:100%;background-position:-11.52cqw -12.48cqw;transform-origin:bottom;transform:translateZ(10.56cqw) rotateX(90deg);transition-delay:.42s}
+.tongue{bottom:100%;left:3%;width:94%;height:5.76cqw;background:#e99f88;transform-origin:bottom;transform:rotateX(89deg);clip-path:polygon(7% 0,93% 0,100% 32%,100% 100%,0 100%,0 32%)}
+.wing{height:21cqw;background:#e3ccaa;width:11.52cqw;top:.16cqw;transform-origin:left;transform:rotateX(90deg) translateZ(10.56cqw);clip-path:polygon(0 0,100% 12%,100% 88%,0 100%)}
+.wing.right{right:0;transform-origin:right;clip-path:polygon(100% 0,0 12%,0 88%,100% 100%)}
+.open .carton{transform:translateY(9cqw) scale3d(.74,.74,.74) rotateX(-35deg) rotateY(var(--yaw,-32deg))}
+.open .lid{transform:translateZ(10.56cqw) rotateX(-10deg);transition-delay:0s}
+.open .tongue{transform:rotateX(15deg)}
+.open .wing{transform:rotateX(90deg) translateZ(10.56cqw) rotateY(-130deg);transition-delay:.42s}
+.open .wing.right{transform:rotateX(90deg) translateZ(10.56cqw) rotateY(130deg)}
+.turns{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--w);font-size:15px}
+.turns button{color:inherit;border:none;background:none;padding:0;min-height:44px;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.turns input{min-width:40px;flex:1;accent-color:var(--r);height:44px}
+#note{font-size:15px;line-height:1.6}
+@media(max-width:850px){article{padding:1.6em 5%}.view{height:80cqw}.carton{top:18.8%}}
+@media(prefers-reduced-motion:reduce){.carton,.lid,.wing,.tongue{transition:none!important}}
+@media print{.scene,.turns,#note,.scope{display:none}}
 </style>
 <header><a href="../index.html#brand">回作品集</a><a href="guide.pdf" download>下載識別手冊 PDF</a></header>
 <main>
@@ -62,7 +102,10 @@ h1{font-size:34pt}h2{font-size:25pt}
 <p>遠看是山稜，近看是兩片新葉。從街口的招牌到掌心的茶盒，山折茶行用同一枚印記，讓客人認得這家店。</p>
 <p>自主設計練習。茶行、茶款和店面均為虛構。</p>
 <nav><a href="#identity">標誌規格</a><a href="#package">茶盒展開</a><a href="#store">店頭應用</a></nav></div>
-<figure><img src="cover.jpg" width="1500" height="1000" style="height:auto" alt="松綠底上的山折茶行標誌與陶粉色青心烏龍茶盒"></figure>
+<figure><img src="cover.jpg" width="1500" height="1000" style="height:auto" alt="松綠底上的山折茶行標誌與陶粉色青心烏龍茶盒">
+<div class="scene" aria-hidden="true"><div class="view"><div class="carton"><i class="a"></i><i class="s"></i><i class="b"></i><i class="s l"></i><i class="seam"></i><b class="floor"></b><b class="wing"></b><b class="wing right"></b><b class="lid"><b class="tongue"></b></b></div></div></div>
+<div class="turns"><label for="spin">旋轉茶盒</label><input type="range" min="-180" max="180" value="32" id="spin"><button id="lid" aria-pressed="false">打開盒蓋</button></div>
+<p id="note" role="status">左右拖曳看四面，打開盒蓋看插舌與內摺片。</p></figure>
 </article>
 <section id="identity">
 <div><h2>一枚茶印</h2>
@@ -91,6 +134,17 @@ h1{font-size:34pt}h2{font-size:25pt}
 <nav><a href="shop.svg" download>下載店頭立面 SVG</a><a href="guide.pdf" download>下載整本手冊</a></nav></div>
 <figure><img src="shop.svg" alt="山折茶行正立面，含橫招、側招、松綠布簾、商品櫥窗與春茶立牌"><figcaption>店頭配置示意。製作前須現場丈量，確認布簾長度與招牌淨高。</figcaption></figure>
 </section>
-</main>
+<section class="scope"><h2>委託茶品設計</h2><div><p>請提供品牌名稱、茶款清單、現有標誌和印廠刀模。若連同店頭製作，請附正面照片與招牌尺寸。</p><p>可交付標誌向量檔、用色與字體規範、包裝版面及店頭配置圖。腰封、提袋、刀模開發、打樣和招牌施工另估。</p></div></section></main>
+<script>
+const scene=document.querySelector('.scene'),spin=document.querySelector('#spin'),lid=document.querySelector('#lid');
+function rotate(){scene.style.setProperty('--yaw',-spin.value+'deg');spin.setAttribute('aria-valuetext',spin.value+' 度')}
+spin.oninput=rotate;
+let drag;
+scene.onpointerdown=e=>{if(!e.isPrimary)return;drag=[e.clientX,+spin.value];scene.setPointerCapture(e.pointerId);scene.classList.add('dragging')};
+scene.onpointermove=e=>{if(!drag||!e.isPrimary)return;let n=drag[1]-(e.clientX-drag[0])*320/scene.clientWidth;spin.value=((n+540)%360+360)%360-180;rotate()};
+scene.onlostpointercapture=()=>{drag=null;scene.classList.remove('dragging')};
+lid.onclick=()=>{const open=scene.classList.toggle('open');lid.textContent=open?'合上盒蓋':'打開盒蓋';lid.setAttribute('aria-pressed',open);spin.value=open?148:32;rotate();document.querySelector('#note').textContent=open?'插舌從背面抽出，兩側內摺片向外展開。正面與左側交界處留 12 mm 黏貼邊。':'左右拖曳看四面，打開盒蓋看插舌與內摺片。'};
+rotate()
+</script>
 <footer><a href="../index.html#brand">回作品集</a><span>山折茶行　自主識別設計</span></footer>
 </html>

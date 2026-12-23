@@ -47,3 +47,6 @@ $('#copy').onclick=async()=>{
   $('#message').textContent='請手動複製券號 SUMMER50，8 月 8 日到期。'
  }
 }
+new MutationObserver(()=>{
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('#lines').animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:350})
+}).observe($('#lines'),{childList:true})

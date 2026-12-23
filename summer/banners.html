@@ -20,15 +20,15 @@ figure img{width:100%;display:block}
 figure>a{align-self:center}
 @media(max-width:760px){figure{display:block;margin-top:24px;padding-top:12px}figcaption h2{margin:0}figcaption{margin-bottom:14px}}
 </style>
-<body><script>
+<link rel="stylesheet" href="lab.css"><body><script>
 const names=['新作上市','會員限定','父親節書展'],urls=['new','member','books']
 const n=Number(location.search.slice(1))
 if([1,2,3].includes(n))document.body.innerHTML='<article id="b'+n+'"><div><small>潮汐漫畫　／　'+names[n-1]+'</small><h1>'+['夏日回聲','滿 300 折 50','選書八折'][n-1]+'</h1><a href="index.html#'+urls[n-1]+'">'+['試讀第一話','領取折價券','看書單'][n-1]+'　→</a></div>'+ (n===3?'<p>「小滿，爸想聽妳<br>　那首沒寫完的歌。」</p>':'<img alt="" src="'+(n===1?'hero.png':'radio.svg')+'">')+'</article>'
 else document.body.innerHTML=`<main><a href="../summer.html#work">← 回作品集</a>
-<h1>宣傳橫幅</h1><p>點選橫幅可進入活動頁。下方尺寸連結可下載原圖。</p>
+<h1>宣傳橫幅</h1><p>點選橫幅可進入活動頁。下方尺寸連結可下載原圖。</p><div class="lab" data-base=""></div>
 ${names.map((name,i)=>`<figure><figcaption><h2>0${i+1}　${name}</h2>
 <a download href="banner${i+1}.png" aria-label="下載${name} 1200 × 400">1200 × 400 ↓</a>
 <a download href="banner${i+1}-small.png" aria-label="下載${name} 640 × 320">640 × 320 ↓</a></figcaption>
 <a href="index.html#${urls[i]}"><picture><source media="(max-width:760px)" srcset="banner${i+1}-small.png">
 <img alt="前往${name}活動頁" src="banner${i+1}.png"></picture></a></figure>`).join('')}</main>`
-</script></body></html>
+</script><script>if(document.querySelector(".lab")){const r=document.createElement("script");r.src="resize.js";document.body.append(r)}</script></body></html>

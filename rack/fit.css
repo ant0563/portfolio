@@ -1,0 +1,19 @@
+body{background:#e9ebea;color:#151718}
+header{background:#ff6826;color:#151718}
+main{background:#181c1d;align-items:stretch}
+main article{align-self:center}
+main h1{color:#ff7637}
+main h1 small{color:white}
+.visual{display:grid;grid-template-rows:1fr auto;min-width:0;overflow:hidden}
+.frame{overflow:hidden;position:relative;min-height:38vw}
+.frame img{position:absolute;inset:0;transform-origin:58% 90%;display:block}
+.frame.close img{transform:scale(2.25)}
+.visual button{color:#fcfcfa;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:14px 3vw;border:0;background:#343a3c}
+.visual button span{color:#ff995c}
+#diagram{display:block;width:100%;height:auto;margin-top:1em}
+#widthBar{display:block;width:100%;accent-color:#ff7637;padding:0;margin:12px 0}
+#readout{display:flex;justify-content:space-between;color:#ff995c;font-size:14px}
+#tire{color:#ff995c;font-weight:bold}
+#tireShape{transform-box:fill-box;transform-origin:center bottom}
+@media(max-width:950px){.frame{aspect-ratio:3/2}main img{height:100%}#diagram{max-height:200px}}
+@media(prefers-reduced-motion:no-preference){.frame img{transition:transform .8s cubic-bezier(.2,.65,.35,1)}#tireShape{transition:transform .22s,fill .22s}#track{transition:transform .22s}}

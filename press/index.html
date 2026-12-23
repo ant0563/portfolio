@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box}
 :root{--paper:#f7f1df;--ink:#171715;--red:#ab2d16}
-body{margin:auto;padding:0 5%;max-width:1620px;color:var(--ink);background:var(--paper);font:17px/1.75 Arial,"Noto Sans CJK TC",sans-serif}
+body{margin:auto;padding:0 5%;max-width:1620px;color:var(--ink);background:#ecedf0;font:17px/1.75 Arial,"Noto Sans CJK TC",sans-serif}
 h1,h2,p{margin:0}
 a,button{color:inherit;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 a:hover,button:hover{color:var(--red)}
@@ -55,6 +55,19 @@ nav{margin-top:.65em}
 small,.bar strong{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){#card svg{transition:none}}
+header{background:#171715;color:#fff;margin-inline:-5.555%;padding-inline:5.555%}
+header a:hover{color:#fda48a}#files a:focus-visible{outline-color:#171715}
+#files{background:#f14422;color:#151514;padding-inline:5.555%;margin-inline:-5.555%;border:none}
+#files a:hover{color:black;text-decoration-thickness:3px}
+.inks{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25em;margin-top:1em}
+.inks button{font-size:16px;display:flex;gap:.55em;align-items:center;text-decoration:none}
+.inks button:before{content:"";width:1.55em;height:1.55em;background:var(--swatch);border-right:.6em solid var(--type)}
+.inks button[aria-pressed=true]{font-weight:bold;text-decoration:underline}
+#printnote{font-size:14px;line-height:1.65;margin-top:.25em}
+#card svg rect,#card svg g,#card svg text{transition:fill .42s}
+#card svg path{transition:stroke .42s}
+#card svg:first-child{outline:1px solid #17171540}
+@media(prefers-reduced-motion:reduce){#card *{transition:none!important}}
 </style>
 <header><a href="../index.html">回作品集</a><b>BANJIAN PRESS</b></header>
 <main id="preview">
@@ -82,6 +95,11 @@ small,.bar strong{font-size:14px}
 <text x="885" y="119" text-anchor="end" font-weight="900" font-size="54" fill="#b22d17">BJ</text>
 </g></svg></button>
 <div class="bar"><strong id="face" aria-live="polite">正面　店名</strong><button type="button" id="flip">翻到背面</button></div>
+<div class="inks" aria-label="紙墨搭配" role="group">
+<button aria-pressed="true" style="--swatch:#f14422;--type:#171715">朱紅雙色</button>
+<button aria-pressed="false" style="--swatch:#183889;--type:#fafaf5">藍墨白紙</button>
+<button aria-pressed="false" style="--swatch:#25231f;--type:#e4cd92">黑紙金墨</button>
+</div><p id="printnote" role="status">正面滿版朱紅，背面留紙白。可翻面比對，再下載兩面的 SVG。</p>
 </div></main>
 <section id="edit">
 <div><h2>換一位同事</h2><p>試試四字姓名，看看字級如何配合版面縮小。修改只留在這一頁，下載的背面 SVG 會帶入你填的資料。</p></div>
@@ -94,8 +112,8 @@ small,.bar strong{font-size:14px}
 </form></section>
 <section id="files"><div><h2>從螢幕到紙上</h2></div>
 <div><p>原先把店名、人名和聯絡資料擠在同一面。這次把店名移到朱紅正面，背面沿用同一條左邊線，將姓名、職稱和信箱依序排開。換人時只動背面。</p>
-<p>成品 90 × 54 mm，四邊各留 3 mm 出血。PDF 兩頁依序為正面和背面，使用林予安的範例資料。SVG 保留文字，編輯時請使用 Noto Sans CJK TC 和 Arial。檔案採 RGB，送印前請與印刷廠確認色彩設定並打樣。</p>
-<nav><a href="front.svg" download>正面 SVG</a><a href="back.svg" id="save" download="back.svg">背面 SVG</a><a href="banjian.pdf" download>雙面 PDF（含出血）</a></nav></div></section>
+<p>成品 90 × 54 mm，四邊各留 3 mm 出血。PDF 兩頁依序為正面和背面，使用林予安的範例資料。PDF 採原版朱紅。兩面 SVG 會帶入所選配色，保留文字，編輯時請使用 Noto Sans CJK TC 和 Arial。檔案採 RGB，送印前請與印刷廠確認色彩設定並打樣。</p>
+<nav><a id="frontFile" href="front.svg" download>正面 SVG</a><a href="back.svg" id="save" download="back.svg">背面 SVG</a><a href="banjian.pdf" download>雙面 PDF（含出血）</a></nav><p>委託改版請備妥原始檔、印刷尺寸與每位同事的資料。可交付雙面排版、個人套版與印刷 PDF，特殊紙材、金墨和實體打樣另估。</p></div></section>
 <footer><p>自主設計示範。印刷店、姓名及信箱皆為虛構，無實際委託。</p><a href="../index.html">回作品集</a></footer>
 <script>
 const get=id=>document.getElementById(id),card=get('card'),form=get('fields'),back=card.lastElementChild;
@@ -107,20 +125,43 @@ function turn(reverse){
 }
 for(const el of [card,get('flip')])el.onclick=()=>turn(!card.classList.contains('back'));
 let url;
-function update(){
+function update(showBack=true){
  for(const i of form.querySelectorAll('input')){
  const t=get(i.name);t.textContent=i.value.trim();
  i.setCustomValidity(t.textContent?'':'請填寫這一欄');
  if(i.name==='person')t.setAttribute('font-size',Math.min(169,685/Math.max(1,t.textContent.length*1.1)));
  if(i.name==='email')t.setAttribute('font-size',Math.min(43,700/Math.max(1,t.getComputedTextLength()/Number(t.getAttribute('font-size')))));
  }
- turn(true);
+ if(showBack)turn(true);
  const copy=back.cloneNode(true);copy.setAttribute('viewBox','0 0 960 600');
  if(url)URL.revokeObjectURL(url);
  url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));get('save').href=url;
 }
-form.oninput=update;
-function preview(){update();card.focus({preventScroll:true});card.scrollIntoView({block:'center'})}
+form.oninput=()=>update();
+const recipes=[
+ ['#f14422','#171715','#f7f1df','#171715','#b22d17','正面滿版朱紅，背面留紙白。可翻面比對，再下載兩面的 SVG。'],
+ ['#fafaf5','#183889','#fafaf5','#183889','#183889','兩面共用單色藍墨，店名和聯絡資訊都印在白紙上。'],
+ ['#25231f','#e4cd92','#25231f','#e4cd92','#e4cd92','黑紙上印金墨。畫面只模擬色調，金屬反光和遮蓋力請看實體打樣。']
+];
+let frontUrl;
+const inks=document.querySelectorAll('.inks button');
+inks.forEach((button,i)=>button.onclick=()=>{
+ const [face,ink,paper,type,accent,note]=recipes[i],front=card.firstElementChild;
+ inks.forEach(el=>el.setAttribute('aria-pressed',el===button));
+ for(const [side,color,letter] of [[front,face,ink],[back,paper,type]]){
+ side.querySelector('rect').setAttribute('fill',color);
+ side.querySelector('g').setAttribute('fill',letter);
+ side.querySelector('path').setAttribute('stroke',letter);
+ }
+ back.querySelectorAll('text[fill]').forEach(el=>el.setAttribute('fill',accent));
+ get('printnote').textContent=note;
+ const copy=front.cloneNode(true);copy.setAttribute('viewBox','0 0 960 600');
+ if(frontUrl)URL.revokeObjectURL(frontUrl);
+ frontUrl=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));
+ get('frontFile').href=frontUrl;get('frontFile').download='front.svg';
+ update(false)
+});
+function preview(){update();card.focus({preventScroll:true});requestAnimationFrame(()=>card.scrollIntoView({block:'center'}))}
 form.onsubmit=e=>{e.preventDefault();preview()};
 form.onreset=()=>setTimeout(()=>{update();get('status').textContent='已還原林予安的資料。'},0);
 let alternate=false;

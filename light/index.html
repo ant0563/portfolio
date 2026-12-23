@@ -13,9 +13,67 @@ table{top:38%;width:88%;border-collapse:collapse;text-align:left;font-size:3.1cq
 td,th{padding:3cqw 0;border-top:1px solid;font-weight:400}
 @page{size:148mm 210mm;margin:0}
 @media print{header,nav{display:none}body,main{display:block;width:148mm;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{display:block;break-after:page;height:210mm}section:last-child{break-after:auto}}
+@media screen {
+body{display:block;background:#1b222c;color:#e8eeed;--glow:#ffd19e}
+header{height:68px;border-bottom:1px solid #82919e;font-size:15px}
+#book{display:grid;grid-template-columns:1fr min(44vw, max(350px,calc((100svh - 164px)*.70476))) 1fr;gap:4vw;align-items:center;padding:3vh 4vw 0}
+main{width:100%;touch-action:pan-y}
+section{color:#242521}.olive,.dark{color:#faf8ef}
+#read{min-width:0;align-self:start}
+nav{padding:0;margin:8px 0 0;width:100%;max-width:none}
+nav button{padding:8px 0}
+#toc button{display:block;width:100%;border-top:1px solid #5d6977;text-align:left;padding:14px 0}
+#toc button[aria-current=page]{color:var(--glow);border-top-color:currentColor;font-weight:bold}
+#toc b{display:inline-block;min-width:3em;font:14px Arial}
+#toc p,.eyebrow{color:#acb9c4;font-size:14px;margin:0 0 1em}
+h3{font:normal clamp(28px,3.1vw,56px)/1.28 "Noto Serif CJK TC",serif;margin:.35em 0 .75em}
+#details>p{max-width:21em}
+#details strong{display:block;color:var(--glow);font:normal 26px/1.4 Arial,sans-serif;margin:.8em 0}
+#details a,.brief a{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:6px}
+#compare,.brief{margin:4vw 4vw 0;padding:3.5vw 0;border-top:1px solid #82919e}
+#compare{display:grid;grid-template-columns:27% 1fr;gap:5%}
+#compare p,.brief p{max-width:37em}
+#compare label{display:block;margin-top:2em}
+#hours{accent-color:#ffd19e;width:100%;height:36px;cursor:pointer;margin:0}
+#compare table{width:100%;font-size:16px;table-layout:fixed}
+#compare th,#compare td{padding:12px 0;border-color:#556473}
+#compare th:first-child{width:19%}
+#compare select{width:96%;font:inherit;background:var(--ink,#1b222c);color:var(--glow);border:0;border-bottom:1px solid;border-radius:0;padding:9px 0;cursor:pointer}
+#compare img{width:95%;aspect-ratio:1.4;display:block}
+#compare small,#book small.eyebrow{font-size:14px}
+#compare small{color:#bdcad1}
+#compare button{color:var(--glow);text-decoration:underline;text-underline-offset:5px;padding:10px 0}
+.brief{display:grid;grid-template-columns:32% 1fr;padding-bottom:5em}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+@media(max-width:900px){
+#book{grid-template-columns:1fr 58%;gap:1.2em 5%}
+#details{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.5em 1.2em}
+#details h3,#details p,#details strong{margin:0}
+#details .eyebrow{display:none}
+#compare,.brief{display:block;padding:2em 0}
+#compare label{margin-top:1em}
+}
+@media(max-width:640px){
+header{height:55px;font-size:14px}
+#book{display:flex;flex-direction:column;gap:1em;padding-top:.9em}
+#read,#details,#toc{width:100%}
+#read{max-width:410px;align-self:center}
+#toc{display:flex;flex-wrap:wrap;justify-content:space-between}
+#toc p{display:none}
+#toc button{width:31%;font-size:14px;padding:8px 0;text-align:center}
+#toc b{display:none}
+#details strong{font-size:20px}
+#compare table{font-size:14px}
+#compare th:first-child{width:21%}
+#compare td{overflow-wrap:anywhere}
+#compare select{font-size:14px}
+#compare th,#compare td{padding:9px 0}
+}
+}
+@media print{#toc,#details,#compare,.brief{display:none}}
 </style>
 <header><a href="../index.html">← 回作品集</a><a href="ZHE.pdf" download>下載型錄 PDF ↓</a></header>
-<main>
+<div id="book"><div id="toc" aria-label="型錄目錄"><p>折光　／　室內燈具型錄</p></div><div id="read"><main>
 <section class="active">
 <h1>ZHE</h1><h2 style="right:6%;left:auto;top:5%">折光</h2>
 <small style="right:6%;left:auto;top:12%">室內燈具型錄</small>
@@ -60,23 +118,74 @@ td,th{padding:3cqw 0;border-top:1px solid;font-weight:400}
 <footer>作品集示範。品牌、委託與產品規格均屬虛構。<span>06</span></footer>
 </section>
 </main>
-<nav aria-label="型錄翻頁"><button id="prev">← 上一頁</button><output aria-live="polite"></output><button id="next">下一頁 →</button></nav>
+<nav aria-label="型錄翻頁"><button id="prev">← 上一頁</button><output aria-live="polite"></output><button id="next">下一頁 →</button></nav></div><div id="details">
+<p class="eyebrow">家裡的三盞燈</p><h3 id="part"></h3><p id="caption"></p><strong id="watts"></strong><a href="#compare">並排比較規格</a></div></div>
+<aside id="compare"><div><h3>兩盞燈，<br>放在一起看</h3><p>換選品項，比較尺寸、出光色溫與包裝。調整每天開燈時間，估算每月用電。</p>
+<label for="hours">每天開燈 <output id="duration">5</output> 小時</label><input type="range" min="1" max="24" value="5" id="hours"><small>依每日時數與額定功率估算 30 天用電。吊燈高度只計燈罩，包裝為外箱示意尺寸。</small></div>
+<div><table aria-label="燈具比較"><thead><tr><th>品項</th><th><select aria-label="左側品項" id="left"></select></th><th><select aria-label="右側品項" id="right"></select></th></tr></thead><tbody id="spec"></tbody></table><p id="energy" role="status"></p></div></aside>
+<div class="brief"><h3>製作產品型錄</h3><div><p>請準備產品照片、品號、尺寸表及包裝資料。可交付印刷版面、數位型錄與網頁比較表。產品攝影、外文翻譯及印製另估。</p><p>本案為自主練習，品牌、品號與各項規格均屬虛構。</p><a href="../index.html">回作品集</a></div></div>
 <script>
 const pages=document.querySelectorAll('section'),back=document.querySelector('#prev'),forward=document.querySelector('#next')
+const el=id=>document.getElementById(id)
+const names=['封面','序言','圓盤檯燈','圓筒吊燈','拱形落地燈','規格一覽']
+const data=[
+ ['T 01','燈罩 Ø 28 cm',36,6,2700,'34 × 34 × 43'],
+ ['P 02','燈罩 Ø 16 cm',24,9,3000,'23 × 23 × 32'],
+ ['F 03','寬 92 cm',168,12,2700,'98 × 36 × 29']
+]
+const notes=['從書桌、餐桌到沙發旁，翻開六頁型錄，看看三盞燈各自適合放在哪裡。','先從餐桌開燈，沿著家人回家的動線，找到下一盞燈。','右手寫字，把燈移到左前方，試試紙上的手影能不能再淡些。','吊燈的高度從坐下的視線開始量，留出和對面的人說話的空間。','把燈座留在沙發後面，伸出的燈臂能讓光落在膝上的書。','三個品號的高度、功率和色溫。下方可比較外箱尺寸與每月用電。']
+const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+names.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+n;b.onclick=()=>show(i);el('toc').append(b)})
 let current=0
 function show(n){
-current=Math.max(0,Math.min(n,pages.length-1))
+const from=current;current=Math.max(0,Math.min(n,pages.length-1))
 pages.forEach((p,i)=>p.classList.toggle('active',i===current))
 document.querySelector('output').textContent=(current+1)+' / '+pages.length
+el('toc').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===current?'page':'false'))
+el('part').textContent=current===0?'折光':names[current]
+el('caption').textContent=notes[current]
+const model=data[current-2]
+el('watts').textContent=model?model[0]+'　'+model[3]+' W / '+model[4]+' K':''
+if(from!==current&&!reduce.matches){
+ const start=current>from?'inset(0 0 0 95%)':'inset(0 95% 0 0)'
+ pages[current].animate([{clipPath:start},{clipPath:'inset(0 0 0 0)'}],{duration:420,easing:'cubic-bezier(.2,.65,.25,1)'})
+ el('caption').animate([{opacity:0},{opacity:1}],{duration:450})
+}
 back.disabled=current===0
 forward.disabled=current===pages.length-1
 }
 back.onclick=()=>show(current-1)
 forward.onclick=()=>show(current+1)
 addEventListener('keydown',e=>{
-if(e.altKey||e.ctrlKey||e.metaKey)return
+if(e.target.matches("input,select")||e.altKey||e.ctrlKey||e.metaKey)return
 if(e.key==='ArrowLeft')show(current-1)
 if(e.key==='ArrowRight')show(current+1)
 })
 show(0)
+let start
+const book=document.querySelector('main')
+book.onpointerdown=e=>{start=[e.clientX,e.clientY];book.setPointerCapture(e.pointerId)}
+book.onpointerup=e=>{if(!start)return;const delta=e.clientX-start[0];if(Math.abs(delta)>48&&Math.abs(delta)>Math.abs(e.clientY-start[1]))show(current+(delta>0?-1:1));start=null}
+const sides=[el('left'),el('right')],hours=el('hours')
+sides.forEach((select,i)=>{
+ data.forEach((m,j)=>select.add(new Option(names[j+2],j)))
+ select.value=i;select.onchange=()=>{if(sides[0].value===sides[1].value)sides[1-i].value=select.dataset.last;compare(i)}
+})
+function usage(k){return (+hours.value*30*data[+sides[k].value][3]/1000).toFixed(2)}
+function energy(){
+ el('duration').value=hours.value
+ el('energy').textContent='每月用電相差 '+Math.abs(usage(0)-usage(1)).toFixed(2)+' 度。'
+ sides.forEach((s,i)=>el('power'+i).textContent=usage(i)+' 度')
+}
+function compare(changed){
+ const cols=sides.map((s,k)=>{
+ const i=+s.value,m=data[i];s.dataset.last=i
+ return ['<img alt="'+names[i+2]+'" src="'+(i+1)+'.jpg">',m[0],m[1],m[2]+' cm',m[3]+' W',m[4]+' K',m[5].replaceAll(' ','')+' cm','<span id="power'+k+'"></span>','<button data-page="'+(i+2)+'">看第 '+(i+3)+' 頁</button>']
+ })
+ el('spec').innerHTML=['外觀','品號','寬度','高度','功率','色溫','外箱','月用電','型錄'].map((v,i)=>'<tr><th scope="row">'+v+'</th><td>'+cols[0][i]+'</td><td>'+cols[1][i]+'</td></tr>').join('')
+ if(changed!=null&&!reduce.matches)el('spec').querySelectorAll('img')[changed].animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:400})
+ energy()
+}
+hours.oninput=energy;compare()
+el('spec').onclick=e=>{if(e.target.dataset.page){show(+e.target.dataset.page);document.querySelector('#toc [aria-current="page"]').focus({preventScroll:true});el('book').scrollIntoView()}}
 </script></html>
